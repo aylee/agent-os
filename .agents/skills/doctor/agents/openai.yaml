@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent-OS Doctor"
+  short_description: "Diagnose Agent-OS filesystem health"
+  default_prompt: "Use $doctor to diagnose this Agent-OS instance and explain any safe repairs."
+policy:
+  allow_implicit_invocation: true

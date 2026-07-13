@@ -1,53 +1,38 @@
 # Conventions
 
-File naming, frontmatter, and lifecycle rules for work-os artifacts.
+Portable naming, metadata, and lifecycle rules for Agent-OS artifacts.
 
-## File Naming
+## Paths and names
 
-`{project}-{descriptor}.md` in kebab-case. Project prefix groups related files.
+- Use kebab-case for directories and Markdown filenames.
+- Put project artifacts inside their owner binder: `desk/<project>/`.
+- Use workspace-relative links. Never persist home-directory or machine-specific paths.
+- Give binders, workstreams, receipts, and handoffs stable unique IDs.
 
-- Include doc type suffix when ambiguous: `onboarding-overhaul-spec.md`
-- Skip when clear: `platform-vision-v2.md`
+## Artifact metadata
 
-## Frontmatter
-
-Every work artifact gets YAML frontmatter:
+Use YAML frontmatter when an artifact has lifecycle state:
 
 ```yaml
 ---
-status: draft | active | shipped | archived
-type: spec | brief | rfc | research | decision | eval-framework | launch-plan | implementation-plan | strategy | log | analysis | area
+status: draft
+type: spec
+created_at: "2026-07-13T00:00:00Z"
+updated_at: "2026-07-13T00:00:00Z"
 ---
 ```
 
-## Binder Naming
+Use UTC RFC 3339 timestamps. Do not copy the current project status into every artifact; the linked workstream owns resumable execution state.
 
-Everything on the desk is a binder. `ls desk/` = list of projects.
+## Ownership
 
-- **Org prefix** for work project binders (e.g., `acme-billing/`, `acme-onboarding/`). Pick a short prefix for your company or team and use it consistently.
-- **No prefix** for personal or meta projects (e.g., `bookkeeping/`, `side-project/`)
+- `BINDER.md` owns project identity, durable context, and stable artifact links.
+- `state/workstreams/` owns current truth, verification, open decisions, and one next action.
+- `memory/` owns curated decisions, corrections, reviews, and reusable lessons.
+- Receipts are workstream-transition evidence. Handoffs are boundary packets. Neither is current state.
 
-## Binder Lifecycle
+## Lifecycle
 
-Active → ship outputs → archive the binder.
+Prefer explicit status changes over deletion. Active workstreams become `parked`, `blocked`, or `closed` at the same stable path. A binder may move to `desk/z_archive/` when the whole project is no longer active, but its workstream remains at its stable state path while referenced.
 
-| Status | Where | Meaning |
-|--------|-------|---------|
-| `active` | `desk/` | Actively working on it |
-| `parked` | `desk/` | On hold, will return |
-| `shipped` | `desk/` | Outputs delivered, archive candidate |
-| `archived` | `desk/z_archive/` | Done — whole binder moved intact |
-
-**When work ships, possible destinations:**
-1. **Publish to Notion** — artifact becomes a Notion page
-2. **Publish to shared docs** — artifact becomes a Google Doc, Confluence page, etc. for sharing
-3. **Move to library/** — evergreen reference material gets promoted
-4. **Archive** — whole binder moves to `desk/z_archive/`
-
-These combine. A spec might publish to Notion, an eval framework promotes to library/, then the whole binder archives.
-
-**Binders are intact units.** While active, nothing leaves the binder. Shipped specs inside an active binder stay — they're project context. When the binder is done, it moves whole.
-
-## Binder File Creation
-
-When `/spec`, `/brief`, `/rfc`, etc. target a project that has an active binder, create the file inside that binder directory. Check `desk/{project}/BINDER.md` before creating a new binder.
+Never assume version history or synchronization preserves a deleted fact. Ask before deleting, archiving, publishing, or moving artifacts across repositories.

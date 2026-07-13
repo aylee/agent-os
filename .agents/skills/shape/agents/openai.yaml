@@ -1,0 +1,6 @@
+interface:
+  display_name: "Shape Work"
+  short_description: "Clarify a complex request before acting"
+  default_prompt: "Use $shape to clarify the problem, desired outcome, constraints, and next move before acting."
+policy:
+  allow_implicit_invocation: true

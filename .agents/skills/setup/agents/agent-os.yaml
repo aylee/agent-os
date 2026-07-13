@@ -1,0 +1,14 @@
+schema_version: 1
+id: setup
+version: 1.0.0
+invocation: user
+source: agent-os
+source_sha256: 69d955796a84b8947bce759f848dbf53411e2902ef6ae675fa23a9ef79bc7dcf
+permissions:
+  - read-files
+  - write-files
+effects:
+  - workspace-read
+  - workspace-write
+  - optional-demo-replacement
+confirmation: preview-required

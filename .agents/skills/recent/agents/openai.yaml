@@ -1,0 +1,6 @@
+interface:
+  display_name: "Recent Work"
+  short_description: "Find recent work without requiring Git"
+  default_prompt: "Use $recent to show recently active Agent-OS artifacts and workstreams."
+policy:
+  allow_implicit_invocation: true

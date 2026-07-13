@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "skills": {
+    "brief": {
+      "invocation": "model",
+      "effects": ["workspace-read", "workspace-write"],
+      "confirmation": "required-if-not-explicitly-requested",
+      "display_name": "Brief",
+      "short_description": "Write or revise a project brief",
+      "default_prompt": "Use $brief to write a decision-ready project brief from the available context.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "write-files"]
+    },
+    "closeout": {
+      "invocation": "user",
+      "effects": ["workspace-read", "workspace-state-write", "optional-git", "optional-external-write"],
+      "confirmation": "per-effect-preview-required",
+      "display_name": "Close Out",
+      "short_description": "Close a unit of work deliberately",
+      "default_prompt": "Use $closeout to preview and close out this unit of work without assuming Git.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "write-files", "optional-git"]
+    },
+    "decision": {
+      "invocation": "model",
+      "effects": ["workspace-read", "workspace-write"],
+      "confirmation": "required-if-not-explicitly-requested",
+      "display_name": "Decision",
+      "short_description": "Record a durable decision and rationale",
+      "default_prompt": "Use $decision to record this decision, its alternatives, and its consequences.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "write-files"]
+    },
+    "desk": {
+      "invocation": "model",
+      "effects": ["workspace-read"],
+      "confirmation": "not-required",
+      "display_name": "Desk",
+      "short_description": "Orient across active work and priorities",
+      "default_prompt": "Use $desk to show my active work, current priorities, and the best next focus.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files"]
+    },
+    "doctor": {
+      "invocation": "model",
+      "effects": ["workspace-read", "optional-local-diagnostics"],
+      "confirmation": "not-required",
+      "display_name": "Agent-OS Doctor",
+      "short_description": "Diagnose Agent-OS filesystem health",
+      "default_prompt": "Use $doctor to diagnose this Agent-OS instance and explain any safe repairs.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "optional-shell"]
+    },
+    "editor": {
+      "invocation": "model",
+      "effects": ["workspace-read", "workspace-write"],
+      "confirmation": "required-if-not-explicitly-requested",
+      "display_name": "Editor",
+      "short_description": "Edit a document for clarity and voice",
+      "default_prompt": "Use $editor to improve this document while preserving its intent and factual claims.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "write-files"]
+    },
+    "grill": {
+      "invocation": "model",
+      "effects": ["workspace-read"],
+      "confirmation": "not-required",
+      "display_name": "Grill",
+      "short_description": "Stress-test a plan one decision at a time",
+      "default_prompt": "Use $grill to stress-test this idea one decision-bearing question at a time.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files"]
+    },
+    "handoff": {
+      "invocation": "model",
+      "effects": ["workspace-read", "workspace-write"],
+      "confirmation": "required-if-not-explicitly-requested",
+      "display_name": "Handoff",
+      "short_description": "Create a boundary-only continuation brief",
+      "default_prompt": "Use $handoff to prepare a concise, redacted continuation brief for the next agent or runtime.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "write-files"]
+    },
+    "morning": {
+      "invocation": "model",
+      "effects": ["workspace-read"],
+      "confirmation": "not-required",
+      "display_name": "Morning",
+      "short_description": "Produce a focused daily briefing",
+      "default_prompt": "Use $morning to brief me on what matters today from current Agent-OS state.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files"]
+    },
+    "open": {
+      "invocation": "model",
+      "effects": ["workspace-read"],
+      "confirmation": "not-required",
+      "display_name": "Open Project",
+      "short_description": "Open a binder and resume linked state",
+      "default_prompt": "Use $open to open the relevant project binder and resume its linked workstream.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files"]
+    },
+    "recent": {
+      "invocation": "model",
+      "effects": ["workspace-read", "optional-git-read"],
+      "confirmation": "not-required",
+      "display_name": "Recent Work",
+      "short_description": "Find recent work without requiring Git",
+      "default_prompt": "Use $recent to show recently active Agent-OS artifacts and workstreams.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "optional-git"]
+    },
+    "research": {
+      "invocation": "model",
+      "effects": ["workspace-read", "optional-network-read", "optional-workspace-write"],
+      "confirmation": "required-if-not-explicitly-requested",
+      "display_name": "Research",
+      "short_description": "Run bounded, evidence-backed research",
+      "default_prompt": "Use $research to investigate this question with explicit evidence, uncertainty, and recommendations.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "optional-web", "optional-write-files"]
+    },
+    "rfc": {
+      "invocation": "model",
+      "effects": ["workspace-read", "workspace-write"],
+      "confirmation": "required-if-not-explicitly-requested",
+      "display_name": "RFC",
+      "short_description": "Write or revise a request for comments",
+      "default_prompt": "Use $rfc to write a focused RFC that exposes the important tradeoffs and open questions.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "write-files"]
+    },
+    "setup": {
+      "invocation": "user",
+      "effects": ["workspace-read", "workspace-write", "optional-demo-replacement"],
+      "confirmation": "preview-required",
+      "display_name": "Set Up Agent-OS",
+      "short_description": "Personalize an Agent-OS instance safely",
+      "default_prompt": "Use $setup to preview and personalize this Agent-OS instance without changing global agent settings.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "write-files"]
+    },
+    "shape": {
+      "invocation": "model",
+      "effects": ["workspace-read"],
+      "confirmation": "not-required",
+      "display_name": "Shape Work",
+      "short_description": "Clarify a complex request before acting",
+      "default_prompt": "Use $shape to clarify the problem, desired outcome, constraints, and next move before acting.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files"]
+    },
+    "spec": {
+      "invocation": "model",
+      "effects": ["workspace-read", "workspace-write"],
+      "confirmation": "required-if-not-explicitly-requested",
+      "display_name": "Product Spec",
+      "short_description": "Write or revise a product specification",
+      "default_prompt": "Use $spec to write a decision-complete product specification from the available context.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "write-files"]
+    },
+    "weekly-review": {
+      "invocation": "user",
+      "effects": ["workspace-read", "workspace-write"],
+      "confirmation": "explicit-invocation",
+      "display_name": "Weekly Review",
+      "short_description": "Review the week and set direction",
+      "default_prompt": "Use $weekly-review to close the weekly loop and set the next priorities without relying on Git history.",
+      "source": "agent-os",
+      "version": "1.0.0",
+      "permissions": ["read-files", "write-files"]
+    }
+  }
+}

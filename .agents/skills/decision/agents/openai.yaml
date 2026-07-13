@@ -1,0 +1,6 @@
+interface:
+  display_name: "Decision"
+  short_description: "Record a durable decision and rationale"
+  default_prompt: "Use $decision to record this decision, its alternatives, and its consequences."
+policy:
+  allow_implicit_invocation: true

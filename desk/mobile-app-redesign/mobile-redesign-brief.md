@@ -13,7 +13,7 @@ type: brief
 * Design: Priya Sharma
 * Growth: Raj Patel
 
-**Resources:** [Mobile Activation Dashboard](https://analytics.signalpath.example/mobile-activation), [Priya's onboarding prototype](https://www.figma.com/file/signalpath/mobile-onboarding-v4)
+**Resources:** [Mobile Activation Dashboard](https://analytics.signalpath.example/mobile-activation), [Priya's onboarding prototype](https://design.signalpath.example/mobile-onboarding-v4)
 
 ---
 

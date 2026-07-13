@@ -56,7 +56,7 @@ Every doc opens with a bold-field metadata block. Not YAML frontmatter — that'
 **Product Line Strategy**
 **Core Product**
 **Contributors:** Maya Desai (mailto:maya@signalpath.example), Dana Alvarez (mailto:dana@signalpath.example)
-**Reference Documents:** [FY26 Product Plan](https://notion.so/signalpath/fy26-product-plan)
+**Reference Documents:** [FY26 Product Plan](https://docs.signalpath.example/fy26-product-plan)
 **Status:** Draft / **In Review** / Final
 **Last Updated:** April 6, 2026
 ```

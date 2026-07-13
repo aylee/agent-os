@@ -1,161 +1,152 @@
 # Getting Started
 
-You can use work-os in two phases:
+Agent-OS is usable before setup. First explore the fictional knowledge-work
+profile, then replace it deliberately with your own context.
 
-1. Explore the fictional demo workspace.
-2. Replace demo content with your real work.
+The fictional profile is a static snapshot dated April 6, 2026. Treat its
+dates as coherent sample data rather than current commitments.
 
 ## Start with the demo
 
-The repo already includes:
+The starter includes:
 
-- a sample weekly plan in `areas/work/plans.md`
-- demo commitments and a backburner
-- two example project binders under `desk/`
+- weekly focus in areas/work/plans.md,
+- commitments and backburner items,
+- two active project binders under desk/,
+- durable writing references and templates,
+- a decision example in memory/,
+- two resumable project workstreams under state/workstreams/.
 
-If you are using Claude Code, start with:
+Open the Agent-OS root in your preferred agent and ask:
 
-- `/desk` to see the current board
-- `/open mobile-app-redesign` to open a demo binder
-- `/brief activation experiment plan` to draft something against the
-  existing structure
+> Read AGENTS.md and agent-os.yaml. Summarize the current demo desk, then open
+> the active mobile-app-redesign workstream and report its objective, current truth,
+> verification, and one next action.
 
-If you are using Codex, start by asking it to read `AGENTS.md`,
-`docs/agent-guide.md`, `areas/work/plans.md`, and the demo binders, then
-summarize the current desk state.
+This works through a native Claude or Codex adapter or through any agent that
+can follow docs/generic-agent-guide.md.
 
-The point of the demo is not realism. It is to make the workflow
-legible before you personalize it.
+## Personalize safely
 
----
+Ask the agent to run the setup workflow. Before it writes, it should preview
+the files it will replace and ask for confirmation.
 
-## You just ran `/setup`
+For identical behavior across runtimes, use the answers schema and
+preview/apply transaction in `docs/setup-contract.md`.
 
-`/setup` personalizes setup-owned files. It should not rewrite the
-shared repo contract in `AGENTS.md`, `CLAUDE.md`, or
-`docs/agent-guide.md`.
+Setup-owned surfaces include:
 
-Here is what setup is meant to change:
+- agent-os.yaml for the instance UUID, display name, profile, and unique local
+  state key,
+- library/reference/me.md for identity and writing voice,
+- areas/work/ for durable context, priorities, and commitments,
+- desk/ for real projects and artifacts,
+- fictional workstreams that no longer belong after personalization,
+- optional machine-local integration settings.
 
-**Identity** -- Your name, role, and company go into
-`library/reference/me.md`. Drafting and editing skills use this to
-understand who you are.
+Setup must not rewrite AGENTS.md, CLAUDE.md, canonical protocol docs, global
+runtime settings, or unowned global skills. Private credentials and raw
+transcripts belong in external local state, not in the Agent-OS root.
 
-**Writing voice** -- If you provide writing samples, setup records voice
-patterns in `library/reference/me.md`. If you skip this, defaults remain
-until you refine them.
-
-**Work area** -- `areas/work/AREA.md` becomes your context: company,
-team, priorities, and operating conventions. Demo plans, commitments,
-and backburner items can be replaced during setup or later.
-
-**Desk** -- Your active projects become binders at `desk/{project}/`.
-Each binder gets a `BINDER.md` manifest and can hold briefs, specs,
-research, and working docs.
-
-**Integrations** -- If you opt in, setup can create local integration
-files such as `.claude/notion.yaml`. Those files should remain
-untracked.
-
-**Working state** -- For multi-session planning or implementation, keep
-active notes in local `cc_state/`. Treat it as hot working state, not
-committed memory.
-
----
+If setup is unavailable, edit the same files directly. Keep a backup until
+the personalized copy passes the orientation and restore checks.
 
 ## Your first day
 
-Three good starting moves in Claude Code:
+### See the desk
 
-### `/desk`
+Ask for a desk summary. The agent should read the current area plan, active
+binders, commitments, and backburner without recursively loading every
+artifact.
 
-Reads `areas/work/plans.md`, active binders, commitments, and
-backburner items to synthesize the current state of work.
+### Open a project
 
-### `/open {project}`
+Name a project and ask the agent to open it. It should:
 
-Loads a binder and resumes project context from `BINDER.md`. Use this at
-the start of any focused project session.
+1. read desk/<project>/BINDER.md,
+2. follow the linked active workstream when present,
+3. distinguish durable project context from current execution state,
+4. report the one next action.
 
-### `/brief {topic}`
+### Draft an artifact
 
-Creates a structured draft from the repo's templates and references. Use
-it when you need a 1-pager, proposal, or project brief quickly.
+Ask for a brief, spec, RFC, research note, or decision. The agent should keep
+the draft in the owning binder and load only the relevant references and
+template.
 
-If you are working in Codex instead, the equivalent move is to point it
-at the same files directly: binders in `desk/`, work context in
-`areas/`, and shared rules in `AGENTS.md`.
+### Resume current work
 
----
+Ask the agent to open a workstream. It should read the complete snapshot,
+verify artifact links, and follow docs/state-protocol.md for any update.
 
 ## Your first week
 
-### Build your writing voice
+### Calibrate writing voice
 
-If you skipped voice calibration during setup, come back to it. Good
-voice examples improve drafting quality fast.
+Add a few representative examples to the writing reference surfaces. Prefer
+examples you own and may safely store in this workspace. Do not copy private
+team documents into a synchronized personal instance without permission.
 
-Two ways to do it:
+### Use shape and grill deliberately
 
-- Re-run `/setup` and choose the Voice section with 2-3 of your own docs
-- Draft a few docs, edit them hard, and promote your best examples into
-  the reference files over time
+Use shaping when the task needs a clear problem, owner, done state, and
+constraints. Say "grill me" when you want one decision-bearing question at a
+time before work begins. Grilling should not mutate files until you ask for a
+synthesis or action.
 
-### Try `/review`
+### Run weekly review
 
-`/review` is the weekly closing loop. It compares planned work to actual
-work, looks for open corrections, and updates the system.
+Weekly review compares plans, project state, commitments, corrections, and
+recent file activity. It must work without Git; modification times are a
+fallback signal rather than truth.
 
-The first run is light. The value comes from repetition.
+### Create state only when work must resume
 
-### Try `/editor`
-
-Write first, then polish. `/editor` is for tightening a file after the
-substance is already right.
-
-### Use `/shape` before big tasks
-
-When the ask is fuzzy, start with `/shape`. It helps clarify the
-problem, the expected output, and the real scope before you build.
-
----
+Short tasks can finish in conversation. For multi-session or multi-agent
+work, create a bounded workstream from library/templates/workstream.md.
 
 ## How the system compounds
 
-work-os improves when you separate active working state from durable
-memory:
+The loop is:
 
-```text
-Work -> Capture -> Analyze -> Apply
-```
+~~~text
+Work -> Update current state -> Distill durable learning -> Apply
+~~~
 
-**`cc_state/`** -- Local, untracked plans, traces, notes, and spikes for
-active work across sessions.
+- state/workstreams/ says what is true now and what happens next.
+- state/receipts/ records workstream-transition evidence.
+- state/handoffs/ accelerates a real continuation boundary.
+- memory/ preserves curated rationale and reusable lessons.
 
-**`memory/`** -- Committed corrections, decisions, reviews, and session
-exports that should survive beyond the current task.
+Do not turn memory into automatic transcript storage or workstreams into
+session diaries.
 
-**`/review`** -- The point where patterns become system improvements in
-skills, guides, and reference docs.
+## No Git
 
-The goal is fewer open corrections over time.
+Git is optional. In an ordinary folder you can still:
 
----
+- open and resume projects,
+- draft and edit artifacts,
+- update workstreams and create receipts,
+- use modification times to suggest recently changed files,
+- run weekly review and closeout,
+- back up and restore the complete workspace.
 
-## No git? No problem.
+If you add Git later, initialize it only after reviewing which local files
+should remain private.
 
-work-os works best with git, but it still works in a synced folder.
+## Synchronized folders
 
-**What you lose without git:**
-- `git log` history
-- diff-based review habits
-- some convenience in `/recent` and other file-activity workflows
+Dropbox, Google Drive, iCloud Drive, and similar services are supported with
+one active writer at a time. Wait for sync before switching devices or
+runtimes, and never auto-merge a conflicted WORKSTREAM.md.
 
-**What still works:**
-- the binder and area structure
-- Claude slash commands
-- Codex contract-based use through repo docs
-- the memory system
-- local `cc_state/` working state
+Read library/guides/cloud-sync.md before relying on a synchronized folder.
 
-If you add git later, just run `git init` in the repo root.
+## Backup
+
+Create an out-of-band, versioned snapshot before personalization and
+periodically thereafter. Sync is not backup. Test restoration into an empty
+path without .git.
+
+Read library/guides/backup-and-restore.md.

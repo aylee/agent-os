@@ -45,7 +45,7 @@ As you write more docs, look for moments where a sentence or paragraph lands par
 
 1. **What pattern is this?** Give it a name -- "Stakes before solutions," "Concede to strengthen," "Numbers as proof."
 2. **Why does it work?** Not just "it sounds good" but what structural or rhetorical move makes it effective?
-3. **What's the anti-pattern?** Showing the bad version helps Claude (and you) recognize the failure mode.
+3. **What's the anti-pattern?** Showing the bad version helps an agent (and you) recognize the failure mode.
 
 Good categories to build over time:
 

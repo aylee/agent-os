@@ -1,0 +1,6 @@
+interface:
+  display_name: "Desk"
+  short_description: "Orient across active work and priorities"
+  default_prompt: "Use $desk to show my active work, current priorities, and the best next focus."
+policy:
+  allow_implicit_invocation: true

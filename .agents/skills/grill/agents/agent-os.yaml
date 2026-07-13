@@ -1,0 +1,11 @@
+schema_version: 1
+id: grill
+version: 1.0.0
+invocation: model
+source: agent-os
+source_sha256: 66bc295673267ddb09bb7881d4a0d7ef97085cd40f53f133a571a38cc57e9a7c
+permissions:
+  - read-files
+effects:
+  - workspace-read
+confirmation: not-required

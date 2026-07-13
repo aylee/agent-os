@@ -1,0 +1,6 @@
+interface:
+  display_name: "Close Out"
+  short_description: "Close a unit of work deliberately"
+  default_prompt: "Use $closeout to preview and close out this unit of work without assuming Git."
+policy:
+  allow_implicit_invocation: false

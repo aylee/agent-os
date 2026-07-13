@@ -1,206 +1,242 @@
-# Work-OS
+# Agent-OS
 
-work-os is an opinionated starter workspace for PMs, founders, and
-other knowledge workers using Claude Code and Codex.
+Agent-OS is an opinionated, filesystem-first operating system for working
+with AI agents. It gives people a portable way to organize projects, durable
+context, current execution state, reusable knowledge, and agent workflows in
+ordinary folders and Markdown files.
 
-It ships with fictional demo projects, plans, commitments, and
-reference material so you can try the workflow before personalizing it.
+Use Claude Code, Codex, or another file-capable agent. Put the workspace in a
+normal local directory, Dropbox, Google Drive, or another synchronized
+folder. Git is useful for history and contribution, but it is not required to
+operate the system.
 
-## Quickstart
+This project uses Agent-OS to mean the filesystem-first personal productivity
+starter in this repository. It is not affiliated with other projects that
+use a similar name.
 
-### Claude Code
+## Try the fictional workspace
 
-1. Install Claude Code:
+The starter ships with a coherent fictional knowledge-work profile:
 
-   ```bash
-   curl -fsSL https://claude.ai/install.sh | bash
-   ```
+- weekly plans, commitments, and backburner items in areas/work/
+- active project binders in desk/
+- reusable templates and writing guidance in library/
+- a decision example in memory/
+- live workstream examples in state/
 
-   Official docs now recommend the native installer. If you prefer
-   Homebrew on macOS, `brew install --cask claude-code` also works.
+You can explore it before replacing anything.
 
-2. Clone the repo and open Claude Code:
+The demo is a static fictional snapshot dated April 6, 2026. Its dates are
+intentional example data, not stale claims about your current workspace.
 
-   ```bash
-   git clone https://github.com/aylee/work-os.git
-   cd work-os
-   claude
-   ```
+### Start without Git
 
-3. Sign in on first launch, then run:
+1. Download the release ZIP or copy the Agent-OS folder into your preferred
+   local or synchronized directory.
+2. Open that directory in your agent.
+3. Ask:
 
-   ```text
-   /desk
-   ```
+   > Read AGENTS.md and agent-os.yaml. Then summarize the demo desk and tell
+   > me the one next action for each active project or workstream.
 
-The demo workspace already includes a weekly plan, two sample binders,
-commitments, and a backburner. No setup is required to see the system
-work.
+No installer, database, daemon, account, or integration is required.
 
-### Codex
+### Start with Git
 
-1. Install Codex:
+~~~bash
+git clone https://github.com/aylee/agent-os.git
+cd agent-os
+~~~
 
-   ```bash
-   npm install -g @openai/codex
-   ```
+Then open the folder in your preferred agent. Git adds version history and a
+contribution workflow; the files remain the operating system.
 
-   On macOS, `brew install codex` is also supported.
+### Runtime entry points
 
-2. Clone the repo and start Codex:
-
-   ```bash
-   git clone https://github.com/aylee/work-os.git
-   cd work-os
-   codex
-   ```
-
-3. Sign in with ChatGPT or an API key on first launch, then start with
-   a prompt like:
-
-   ```text
-   Read AGENTS.md and docs/agent-guide.md, then summarize the current demo desk using areas/work/plans.md and desk/*/BINDER.md.
-   ```
-
-Codex does not use Claude slash commands. It uses the same repo
-structure and shared agent contract.
-
-## Make It Yours
-
-After trying the demo, run `/setup` in Claude Code to replace the demo
-identity and work context with your own. Setup is meant to personalize
-user-owned files such as:
-
-- `library/reference/me.md`
-- `areas/work/AREA.md`
-- `desk/*/BINDER.md`
-- `.claude/notion.yaml` if you opt into integrations
-
-It does not rewrite the shared repo contract in `AGENTS.md`,
-`CLAUDE.md`, or `docs/agent-guide.md`.
-
-For multi-session work, keep local working notes in `cc_state/`. That
-directory is per-clone, gitignored, and intentionally untracked.
-
-## Claude vs Codex
-
-| Runtime | What you get |
+| Runtime | Entry point |
 | --- | --- |
-| Claude Code | Full slash-command workflow via `.claude/skills/` (`/desk`, `/open`, `/setup`, `/brief`, `/review`, and more) |
-| Codex | First-class support through `AGENTS.md`, `docs/agent-guide.md`, the binder/area structure, templates, and local `cc_state/` |
+| Claude Code | Open the folder with claude; the generated .claude/skills/ adapters use the shared filesystem contract |
+| Codex | Open the folder with codex; project skills live under .agents/skills/ |
+| Any file-capable agent | Read AGENTS.md, then follow docs/generic-agent-guide.md |
 
-The repo aims for shared structure across both tools, not slash-command
-parity.
+Claude and Codex are first-class adapters over the same state, not separate
+operating systems. Canonical policy lives in neutral files. Runtime folders
+contain procedures and metadata.
 
-## Maintainer Workflow
+## Make it yours
 
-Maintainers should start with
-`library/guides/maintainer-workflow.md` for the canonical workflow for
-maintaining, auditing, and publishing work-os. Run
-`python3 library/scripts/audit_public_hygiene.py` before publishing to
-catch placeholder leakage and demo-content drift; the audit details live
-in `library/guides/maintainer-hygiene.md`.
+Invoke setup explicitly—`/setup` in Claude Code, `$setup` in Codex, or the
+procedure in `docs/generic-agent-guide.md` for another runtime—or personalize
+these files directly:
 
-## What You Get
+- agent-os.yaml — replace the demo instance ID, display name, profile, and
+  local-state key
+- library/reference/me.md — identity and writing voice
+- areas/work/AREA.md — durable work context
+- areas/work/plans.md — current focus
+- desk/*/BINDER.md — projects and stable artifact links
 
-| Path | Purpose |
+Setup may replace fictional content only after showing what it will change.
+It must not overwrite user-global runtime settings or install global skills.
+
+If you copy the starter more than once, give every copy a different instance
+ID and local-state key so their private machine state cannot collide.
+
+## Filesystem model
+
+| Path | Owns |
 | --- | --- |
-| `AGENTS.md` | Canonical cross-tool repo contract |
-| `docs/agent-guide.md` | Detailed shared guide for Claude Code and Codex |
-| `desk/` | Active project binders, one directory per workstream |
-| `areas/` | Durable work context such as strategy, plans, commitments |
-| `library/` | Reference docs, templates, guides, scripts, dotfiles |
-| `memory/` | Committed corrections, decisions, reviews, session exports |
-| `cc_state/` | Hot working state for plans, notes, traces |
-| `.claude/skills/` | Claude Code slash commands |
+| AGENTS.md | Compact cross-runtime constitution and routing |
+| agent-os.yaml | Instance identity and portable-state configuration |
+| desk/ | Project binders and project-owned artifacts |
+| areas/ | Durable responsibilities, priorities, plans, and commitments |
+| library/ | References, templates, guides, scripts, and optional config examples |
+| state/workstreams/ | Canonical resumable execution snapshots |
+| state/receipts/ | Immutable best-effort lifecycle evidence |
+| state/handoffs/ | Optional packets for real context boundaries |
+| memory/ | Curated decisions, corrections, reviews, and portable lessons |
+| .agents/skills/ | Canonical project skill sources |
+| .claude/skills/ | Generated Claude Code projections |
 
-Track what you owe people in `areas/work/commitments.md`, what is queued
-in `areas/work/backburner.md`, and what matters this week in
-`areas/work/plans.md`.
+The ownership boundaries matter:
 
-## Claude Code Skills
+- Binders describe the durable project and link its important artifacts.
+- Workstreams own current execution truth and exactly one next action; closed
+  workstreams use the protocol's terminal sentinel instead.
+- Receipts prove transitions; they are not current state or backups.
+- Handoffs are created only when work crosses an agent, runtime, machine, or
+  context boundary.
+- Memory contains curated lessons, never an automatic transcript dump.
 
-work-os currently ships with 14 Claude Code slash commands. The most
-important ones are:
+Read docs/state-protocol.md for the exact schemas and write rules.
 
-- `/desk` for weekly focus and desk state
-- `/open <project>` for binder-based project work
-- `/brief`, `/spec`, `/rfc`, `/research`, and `/decision` for drafting
-- `/review` for weekly reflection and system cleanup
-- `/setup` for personalization
+## Progressive disclosure
 
-See `library/guides/skills-reference.md` for the full list.
+Agents should not ingest the entire workspace.
 
-## Working Model
+1. Start with AGENTS.md and agent-os.yaml.
+2. Open a binder when the user names a project.
+3. Follow the binder's active-workstream link when execution state matters.
+4. Load area, reference, memory, or deeper guide files only when the task
+   requires them.
 
-### Writing
+This keeps context small while leaving every important decision inspectable.
 
-The writing workflow is:
+## Portable state and private local state
 
-1. Shape the problem.
-2. Draft with the right template or skill.
-3. Iterate in conversation.
-4. Polish with editing guidance.
+The state/ directory is portable and human-readable. It may be copied,
+backed up, or synchronized with the rest of the workspace.
 
-### Memory
+Credentials, raw transcripts, search indexes, caches, locks, and verbose logs
+must live outside the Agent-OS root. Their location is derived from
+state.local_state_key in agent-os.yaml:
 
-The system compounds through a simple loop:
+- $XDG_STATE_HOME/agent-os/<key>/ when XDG_STATE_HOME is set
+- ~/.local/state/agent-os/<key>/ on macOS or Linux otherwise
+- %LOCALAPPDATA%\\Agent-OS\\<key>\\ on Windows
 
-```text
-Capture -> Store -> Analyze -> Apply
-```
+Portable session exports are outside the Agent-OS v1 contract. Keep raw and
+automatically summarized session material in external local state, then
+manually promote only reviewed decisions or lessons.
 
-- `cc_state/` holds active, local working state
-- `memory/` holds committed corrections, decisions, reviews, and session
-  exports
+## Dropbox and Google Drive
+
+Agent-OS v1 supports synchronized folders with one important constraint:
+only one device or runtime may write a workstream at a time.
+
+Wait for synchronization before switching writers. If a provider creates a
+conflicted copy, preserve every version and reconcile manually. Agent-OS never
+silently chooses a winner or auto-merges operating state.
+
+See library/guides/cloud-sync.md.
+
+## Backup and restore
+
+Synchronization is not backup. Keep periodic, versioned snapshots of the
+portable root outside the synchronized folder. Back up private local state
+separately and only with appropriate encryption and exclusions.
+
+A valid restore must work in an empty path, including one containing spaces,
+and must not depend on .git or an online integration.
+
+See library/guides/backup-and-restore.md.
+
+## Git is optional
+
+Without Git, core behavior still works:
+
+- open and resume projects,
+- create and update workstreams,
+- generate receipts and boundary handoffs,
+- find recent work from receipts and artifact metadata, with modification times as a labeled fallback,
+- run weekly review and closeout,
+- back up and restore the workspace.
+
+When Git is available, agents may use its history and review features. They
+must not treat a missing repository, branch, or commit as a state failure.
+
+## Project tree
+
+~~~text
+agent-os/
+├── AGENTS.md
+├── CLAUDE.md
+├── agent-os.yaml
+├── README.md
+├── .agents/skills/
+├── .claude/skills/
+├── areas/
+├── desk/
+├── docs/
+├── library/
+│   ├── guides/
+│   ├── reference/
+│   ├── scripts/
+│   └── templates/
+├── memory/
+└── state/
+    ├── workstreams/
+    ├── receipts/
+    └── handoffs/
+~~~
+
+## First reads
+
+- docs/agent-guide.md — detailed shared agent routing
+- docs/state-protocol.md — current-state, receipt, handoff, and local-state
+  contract
+- docs/generic-agent-guide.md — operation without a native skill adapter
+- docs/setup-contract.md — deterministic, preview-first personalization
+- library/guides/getting-started.md — personalization and first-week workflow
+- library/guides/migrating-from-work-os.md — migration from the predecessor
+  layout
+
+Maintainers should also read library/guides/maintainer-workflow.md.
 
 ## Requirements
 
-- macOS or Linux
-- git recommended, not required
-- [Claude Code](https://code.claude.com/docs/en/quickstart) for the
-  full slash-command UX
-- [Codex](https://developers.openai.com/codex/quickstart) supported
-  through the repo contract and markdown structure
-- Optional: [Homebrew](https://brew.sh) for CLI tools in `Brewfile`
+- A filesystem and a text editor
+- A file-capable AI agent for the agent-assisted workflow
+- Optional: Git for history and contribution
+- Optional: Claude Code or Codex for first-class skill adapters
+- Optional: Dropbox, Google Drive, or another sync provider
 
-[Ghostty](https://ghostty.org/) is the recommended terminal for
-work-os.
+## Verification
 
-## No Git? No Problem
+From the repository root:
 
-The core system is still just markdown files in folders. Without git,
-you lose history and some convenience, but the workspace still functions:
+~~~bash
+python3 library/scripts/agent_os_doctor.py --strict
+python3 library/scripts/audit_public_hygiene.py
+python3 library/scripts/smoke_gitless.py
+~~~
 
-- Skills that commit will skip the commit step
-- `/recent` falls back to file modification dates
-- `/review` can display results in conversation instead of writing a
-  review file
+When Git is available, also run:
 
-Works fine in Google Drive, Dropbox, iCloud, or any synced folder.
-
-## Project Structure
-
-```text
-work-os/
-├── AGENTS.md                  # Canonical cross-tool repo contract
-├── CLAUDE.md                  # Thin Claude shim pointing to AGENTS.md
-├── Brewfile                   # CLI tools
-├── docs/
-│   └── agent-guide.md         # Shared detailed agent guide
-├── .claude/
-│   ├── settings.json          # Safe repo defaults for Claude Code
-│   ├── notion.yaml.example    # Integration template
-│   └── skills/                # Claude Code slash commands
-├── desk/                      # Project binders
-│   └── z_archive/             # Archived binders
-├── areas/                     # Work context and planning
-├── library/                   # References, templates, guides, scripts
-├── memory/                    # Committed corrections, decisions, reviews
-├── cc_state/                  # Working state (plans, traces, spikes)
-└── scratch/                   # Throwaway thinking
-```
+~~~bash
+git diff --check
+~~~
 
 ## License
 
-See [LICENSE](LICENSE).
+See LICENSE.

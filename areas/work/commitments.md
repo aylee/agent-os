@@ -1,6 +1,6 @@
 # Commitments
 
-What you owe people. `/desk` surfaces overdue items. Ask "what do I owe Dana?" anytime.
+What you owe people. The desk workflow surfaces overdue items. Ask "what do I owe Dana?" anytime.
 
 ## Dana Alvarez (VP Product)
 - Send the activation tradeoff note before Thursday staff

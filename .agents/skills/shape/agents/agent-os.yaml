@@ -1,0 +1,11 @@
+schema_version: 1
+id: shape
+version: 1.0.0
+invocation: model
+source: agent-os
+source_sha256: 8de540219afbaa4ce34dfb79a1879004638c4b622647367421c91c1422189f58
+permissions:
+  - read-files
+effects:
+  - workspace-read
+confirmation: not-required

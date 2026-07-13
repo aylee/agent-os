@@ -1,7 +1,8 @@
 .DS_Store
 *.swp
 *~
-.claude/memory/
-.claude/notion.yaml
-scratch/*
-!scratch/.gitkeep
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

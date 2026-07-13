@@ -5,7 +5,7 @@ type: implementation-plan
 
 # **Implementation Plan: [Title]**
 
-**Owner:** [Your Name](mailto:your@email.com)
+**Owner:** [Owner display name]
 **Status:** `DRAFT`
 **Last Updated:** [date]
 **Source Spec:** [Spec Title](path or url)
@@ -63,7 +63,7 @@ Invariants that must hold regardless of how tasks are implemented. Not choices �
 | 2 | T-2.1: [Task name] | [What it produces] | M | — | T-1.1 |
 | 2 | T-2.2: [Task name] | [What it produces] | L | — | T-1.2 |
 
-**Size guide:** **S** = single file or function. **M** = multiple files, clear boundaries. **L** = cross-cutting, may need `/compact` midway.
+**Size guide:** **S** = one bounded artifact or component. **M** = multiple files with clear boundaries. **L** = cross-cutting and likely to require a fresh context boundary.
 
 **Status values:** — (not started) · `done` · `in progress` · `blocked` · `re-scoped`
 
@@ -118,7 +118,7 @@ Add phases as needed. Most implementation plans have 2-4 phases.
 ## **Execution Notes**
 
 - **Agent mode.** [Subagents / Agent team / Single session] — which execution mode fits this plan.
-- **State management.** Git commit after each phase. Update BINDER.md if this is a binder project.
+- **State management.** Update the canonical workstream at each phase boundary. Update BINDER.md only when durable project links change. Version-control checkpoints are optional.
 - **Shared context.** [What goes in the agent prompt vs. what agents discover from the codebase]
 - **Known risks.** [Anything that might break assumptions — e.g., "If the API schema changes, T-2.1 and T-2.3 need re-scoping"]
 

@@ -1,0 +1,13 @@
+schema_version: 1
+id: decision
+version: 1.0.0
+invocation: model
+source: agent-os
+source_sha256: c0763dc20089909d3d4ddbcb7a77f6d8bfea8298f00a6c21559feefdd12486fc
+permissions:
+  - read-files
+  - write-files
+effects:
+  - workspace-read
+  - workspace-write
+confirmation: required-if-not-explicitly-requested

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Handoff"
+  short_description: "Create a boundary-only continuation brief"
+  default_prompt: "Use $handoff to prepare a concise, redacted continuation brief for the next agent or runtime."
+policy:
+  allow_implicit_invocation: true

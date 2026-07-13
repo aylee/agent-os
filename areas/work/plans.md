@@ -1,8 +1,8 @@
 # Plans
 
-Rolling weekly and monthly intentions. `/desk` reads this for orientation. `/review` archives the week and writes the next one.
+Rolling weekly and monthly intentions. The desk workflow reads this for orientation. The explicit weekly-review workflow closes the week and writes the next one.
 
-> **How this works:** At the start of each week, `/desk` checks this file. If it's stale (no current week), it triggers a curation flow -- pulling from active binders, backburner items, and Big Rocks to draft your priorities. At the end of the week, `/review` archives what happened and sets up the next week. Over time, `memory/reviews/` becomes a searchable log of what you actually did vs. what you planned.
+> **How this works:** At the start of each week, the desk workflow checks this file. If it is stale, it offers a curation flow from active workstreams, commitments, and area priorities. At the end of the week, the weekly-review workflow records what happened and sets up the next week. Over time, `memory/reviews/` becomes a searchable planned-versus-actual history without depending on a version-control system.
 
 ---
 

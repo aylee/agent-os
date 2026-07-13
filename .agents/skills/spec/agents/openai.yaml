@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Spec"
+  short_description: "Write or revise a product specification"
+  default_prompt: "Use $spec to write a decision-complete product specification from the available context."
+policy:
+  allow_implicit_invocation: true

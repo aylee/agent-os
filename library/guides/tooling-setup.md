@@ -1,171 +1,109 @@
 # Tooling Setup
 
-CLI tools, runtime expectations, dotfiles, and optional integrations for
-work-os.
+Agent-OS needs only a filesystem and a file-capable agent. Everything in this
+guide is optional convenience.
 
----
+## Runtime model
 
-## Agent Runtimes
+Canonical policy and state are runtime-neutral:
 
-work-os supports two usage modes:
+- AGENTS.md and docs/ define the contract,
+- .agents/skills/ contains canonical project skill sources,
+- .claude/skills/ contains generated Claude Code projections,
+- docs/generic-agent-guide.md is the fallback for other agents.
 
-- **Claude Code** for the full slash-command workflow under
-  `.claude/skills/`
-- **Codex** through the shared repo contract in `AGENTS.md`, the binder
-  and area structure, and local `cc_state/`
+Claude Code and Codex are first-class adapters over the same files. Runtime
+UX differs, but neither runtime owns the workspace.
 
-The repo contract is shared. The UX is not identical.
+## Claude Code
 
-`cc_state/` is the shared local working-state directory for both tools.
-Keep it untracked and use it for active plans, notes, traces, and
-spikes.
+Follow Anthropic's current official installation instructions, then open the
+Agent-OS root with claude. Claude-specific metadata belongs in generated
+adapters; shared policy stays neutral.
 
-## Install the runtimes
+## Codex
 
-### Claude Code
+Follow OpenAI's current official installation instructions, then open the
+Agent-OS root with codex. Codex reads AGENTS.md and project skills from the
+canonical Agent Skills surface.
 
-Anthropic's current recommended install path is the native installer:
+## Other agents
 
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-```
+Open the Agent-OS root and instruct the agent to read AGENTS.md and
+docs/generic-agent-guide.md. Do not claim full runtime parity until its state
+read/write and safety behavior has been tested.
 
-On macOS, Homebrew is also supported:
+## Optional Brewfile
 
-```bash
-brew install --cask claude-code
-```
+The root Brewfile contains command-line tools that can improve terminal use
+on macOS. Install it only after reviewing its contents:
 
-Start Claude Code with `claude` and complete the login flow on first
-launch.
-
-### Codex
-
-OpenAI's current Codex CLI install path is:
-
-```bash
-npm install -g @openai/codex
-```
-
-On macOS, Homebrew is also supported:
-
-```bash
-brew install codex
-```
-
-Start Codex with `codex` and sign in with ChatGPT or an API key on
-first launch.
-
----
-
-## Brewfile
-
-The root `Brewfile` contains terminal and CLI tools that pair well with
-agent-driven work. Install them with:
-
-```bash
+~~~bash
 brew bundle --file=Brewfile
-```
+~~~
 
-| Tool | What it does | Why it's here |
-| --- | --- | --- |
-| **bat** | `cat` with syntax highlighting and line numbers | Easier file inspection in the terminal |
-| **fzf** | Fuzzy finder | Fast navigation through files and command history |
-| **gh** | GitHub CLI | Pull requests, issues, and reviews without leaving the terminal |
-| **glow** | Terminal markdown renderer | Read briefs, specs, and reviews comfortably |
-| **jq** | JSON processor | Parse config and API responses |
-| **ripgrep** | Fast search (`rg`) | Core text search for repo exploration |
-| **tldr** | Simplified man pages | Quick syntax refreshers |
-| **tree** | Directory tree viewer | Easy binder and repo overviews |
-| **yazi** | Terminal file manager | Fast repo browsing and file moves without leaving the terminal |
-| **ghostty** | Terminal emulator | Fast terminal with simple config |
-
----
-
-## Terminal Recommendation
-
-Ghostty is the recommended terminal for work-os. It is fast, simple,
-and the repo already ships a starter config at
-`library/dotfiles/ghostty/config`.
-
----
+The optional tools include fast search, Markdown rendering, JSON processing,
+GitHub workflow support, file navigation, and a terminal emulator. None is a
+core Agent-OS dependency.
 
 ## Dotfiles
 
-The `library/dotfiles/` directory contains optional configs you can
-symlink into place.
+library/dotfiles/ contains optional configuration examples. It is not the
+canonical home for skills, state, or policy.
 
-### What's included
+Review and copy individual settings you want. Do not blindly symlink over an
+existing global runtime configuration. Public setup must never overwrite
+user-global settings or delete skills it does not own.
 
-```text
-library/dotfiles/
-  claude/
-    settings.json    # Claude Code user settings starter
-  ghostty/
-    config           # Ghostty config starter
-```
+Machine-specific runtime settings should remain outside the portable
+workspace unless the tracked file is explicitly a secret-free example.
 
-### How to use them
+## External local state
 
-**Option 1: Symlink**
+agent-os.yaml provides a non-secret local-state key. Runtime adapters use it
+to resolve an external directory for:
 
-```bash
-ln -sf $(pwd)/library/dotfiles/claude/settings.json ~/.claude/settings.json
-mkdir -p ~/.config/ghostty
-ln -sf $(pwd)/library/dotfiles/ghostty/config ~/.config/ghostty/config
-```
+- credentials and integration tokens,
+- raw transcripts,
+- indexes and caches,
+- locks and temporary files,
+- verbose runtime logs.
 
-**Option 2: Copy**
+Resolution rules are in docs/state-protocol.md. The path must not resolve
+inside the Agent-OS root, and the portable workspace must not depend on a
+symlink to it.
 
-```bash
-cp library/dotfiles/claude/settings.json ~/.claude/settings.json
-cp library/dotfiles/ghostty/config ~/.config/ghostty/config
-```
+## Optional integrations
 
-Codex does not currently need repo-local dotfiles here. Its repo-facing
-behavior comes from `AGENTS.md` and the workspace structure.
+Notion, Slack, issue trackers, and Google Workspace can supply context or
+receive finished artifacts. They are adapters, not owners of Agent-OS current
+state.
 
----
+For any integration:
 
-## Optional Integrations
+1. Grant the minimum required access.
+2. Store credentials in the runtime's secret mechanism or external local
+   state.
+3. Keep a secret-free example configuration when useful.
+4. Make portable files understandable when the integration is offline.
+5. Ask before writing or publishing to an external system.
 
-External tools are optional. The repo works fine with only local files.
+## Git and GitHub
 
-### Notion
+Git adds local history; GitHub adds collaboration, issues, pull requests, and
+releases. Neither is required for core operation.
 
-Use Notion if you want Claude Code to read structured work context from
-your databases.
+Agents may inspect Git when it exists. They must not infer permission to
+commit, push, rewrite history, or open a pull request from a request to update
+Agent-OS state.
 
-Setup:
+## Security checklist
 
-1. Get a Notion API key at https://www.notion.so/my-integrations
-2. Create an integration and share only the databases you need
-3. Copy `.claude/notion.yaml.example` to `.claude/notion.yaml`
-4. Add your database URLs to `.claude/notion.yaml`
-5. Add the MCP server to your Claude settings if you want live access
-
-`.claude/notion.yaml` should stay local and untracked.
-
-### Linear
-
-Use Linear MCP if you want issue and project context during Claude Code
-sessions.
-
-### Slack
-
-Use Slack MCP if you want Claude to search or read workspace
-conversations.
-
-### Google Workspace
-
-If important docs live in Google Drive or Docs, prefer a `gws` CLI
-workflow over a Google Drive MCP server.
-
----
-
-## Security Notes
-
-- Keep repo-tracked config files free of secrets.
-- Prefer environment variables over hardcoded API keys.
-- Treat `.claude/notion.yaml` and any user-local settings as private.
-- Only grant integrations access to the specific data they need.
+- Keep the portable root free of credentials and private tokens.
+- Disable portable raw transcript export by default.
+- Review generated runtime permissions.
+- Avoid broad global install or deletion behavior.
+- Back up local secrets separately and with encryption when they must be
+  retained.
+- Treat synchronized folders as shared surfaces whose provider and account
+  administrators may be able to access stored files.

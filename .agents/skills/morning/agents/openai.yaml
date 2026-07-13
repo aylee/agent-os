@@ -1,0 +1,6 @@
+interface:
+  display_name: "Morning"
+  short_description: "Produce a focused daily briefing"
+  default_prompt: "Use $morning to brief me on what matters today from current Agent-OS state."
+policy:
+  allow_implicit_invocation: true

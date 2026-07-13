@@ -1,0 +1,13 @@
+schema_version: 1
+id: weekly-review
+version: 1.0.0
+invocation: user
+source: agent-os
+source_sha256: 89f512e0e4b02895cbaa104336aa892892f6f499e47c175e550655d4af23efd2
+permissions:
+  - read-files
+  - write-files
+effects:
+  - workspace-read
+  - workspace-write
+confirmation: explicit-invocation

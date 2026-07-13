@@ -1,0 +1,16 @@
+schema_version: 1
+id: closeout
+version: 1.0.0
+invocation: user
+source: agent-os
+source_sha256: 429f60bf1921e4e06fe8fcdca0fcbdf45a8e76a960995e5587a3b4aec8ca94ea
+permissions:
+  - read-files
+  - write-files
+  - optional-git
+effects:
+  - workspace-read
+  - workspace-state-write
+  - optional-git
+  - optional-external-write
+confirmation: per-effect-preview-required
