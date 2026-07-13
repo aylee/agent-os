@@ -1,6 +1,6 @@
 # About Me
 
-[YOUR NAME]. [Your role — e.g., product manager, engineer, designer, founder]. I use Claude Code extensively for writing, research, building, and cross-project coordination.
+[YOUR NAME]. [Your role — e.g., product manager, engineer, designer, founder]. I use file-capable agents for writing, research, building, and cross-project coordination.
 
 ## Communication Style
 
@@ -10,7 +10,7 @@
 
 ## How I Work
 
-- **Writing**: Specs, briefs, research docs, decision logs — all in markdown, tracked in git.
+- **Writing**: Specs, briefs, research docs, and decision logs — all in portable Markdown.
 - **Building**: [Describe what you build — prototypes, side projects, internal tools, etc.]
 - **Research**: [Describe your research style — vendor evaluations, competitive analysis, user research, etc.]
 - **Coordination**: [Describe how you coordinate — cross-project, cross-team, solo, etc.]

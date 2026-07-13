@@ -1,0 +1,6 @@
+interface:
+  display_name: "Set Up Agent-OS"
+  short_description: "Personalize an Agent-OS instance safely"
+  default_prompt: "Use $setup to preview and personalize this Agent-OS instance without changing global agent settings."
+policy:
+  allow_implicit_invocation: false

@@ -121,7 +121,7 @@ See [plans.md](plans.md) for weekly focus.
 
 ## Systems
 
-- **Notion area:** `https://notion.so/signalpath/product`
+- **Shared area:** `https://docs.signalpath.example/product`
 - **Databases:** Goals, Projects, Pricing Council, Customer Research
-- **Code:** `~/code/signalpath-app`, `~/code/signalpath-api`
-- **Project management:** Linear
+- **Product repositories:** maintained in the team's source service
+- **Project management:** shared project tracker

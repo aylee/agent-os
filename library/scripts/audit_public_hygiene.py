@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Audit public demo hygiene for work-os."""
+"""Audit public Agent-OS demo hygiene without requiring Git."""
 
 from __future__ import annotations
 
+import argparse
 import subprocess
 import sys
 from pathlib import Path
@@ -11,7 +12,8 @@ import re
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 ALLOWLIST_PATHS = {
-    ".claude/notion.yaml.example",
+    "agent-os.yaml",
+    ".agents/skills/setup/SKILL.md",
     ".claude/skills/setup/SKILL.md",
     "library/reference/me.md",
 }
@@ -41,12 +43,13 @@ PLACEHOLDER_PATTERNS = (
 def main() -> int:
     placeholder_issues = check_placeholder_leakage()
     structure_issues = check_demo_structure()
+    privacy_issues = check_privacy_boundaries()
 
-    if not placeholder_issues and not structure_issues:
+    if not placeholder_issues and not structure_issues and not privacy_issues:
         print("Public hygiene audit passed.")
         print(
             "Checked placeholder leakage, demo binder structure, and the "
-            "fictional-demo marker."
+            "fictional-demo marker, and portable privacy boundaries."
         )
         return 0
 
@@ -60,6 +63,11 @@ def main() -> int:
     if structure_issues:
         print("\nDemo structure:")
         for issue in structure_issues:
+            print(f"- {issue}")
+
+    if privacy_issues:
+        print("\nPrivacy boundaries:")
+        for issue in privacy_issues:
             print(f"- {issue}")
 
     return 1
@@ -115,6 +123,22 @@ def check_demo_structure() -> list[str]:
     return issues
 
 
+def check_privacy_boundaries() -> list[str]:
+    issues: list[str] = []
+    forbidden_directories = ("memory/sessions", "state/local", ".agent-os-local")
+    for rel_path in iter_candidate_paths():
+        if rel_path.startswith(forbidden_directories):
+            issues.append(f"{rel_path} belongs in external local state, not the portable instance")
+        text = read_text(REPO_ROOT / rel_path)
+        if text is None:
+            continue
+        if re.search(r"/Users/[A-Za-z0-9._-]+/", text):
+            issues.append(f"{rel_path} contains an absolute macOS user path")
+        if re.search(r"\balex@mainstay\.io\b", text, re.IGNORECASE):
+            issues.append(f"{rel_path} contains a personal email address")
+    return issues
+
+
 def iter_candidate_paths() -> list[str]:
     git_paths = git_ls_files()
     if git_paths is not None:
@@ -128,7 +152,7 @@ def iter_candidate_paths() -> list[str]:
             rel_path = path.relative_to(REPO_ROOT).as_posix()
         except ValueError:
             continue
-        if rel_path.startswith(".git/") or rel_path.startswith("cc_state/"):
+        if rel_path.startswith(".git/"):
             continue
         paths.append(rel_path)
     return sorted(paths)
@@ -149,7 +173,7 @@ def git_ls_files() -> list[str] | None:
     if proc.returncode != 0:
         return None
 
-    return sorted(path for path in proc.stdout.splitlines() if path)
+    return sorted(path for path in proc.stdout.splitlines() if path and (REPO_ROOT / path).is_file())
 
 
 def is_allowlisted(rel_path: str) -> bool:
@@ -174,4 +198,8 @@ def read_text(path: Path) -> str | None:
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=REPO_ROOT)
+    arguments = parser.parse_args()
+    REPO_ROOT = arguments.root.resolve()
     sys.exit(main())

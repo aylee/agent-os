@@ -1,108 +1,16 @@
 ---
 name: open
-description: Open a project binder — load its context, show where you left off, and get ready to work.
-disable-model-invocation: true
+description: Open and orient to a project when the user names a binder, asks to resume work, or needs the current state of a known project. Load the binder and its linked workstream without rewriting “last session” history.
 ---
+<!-- Generated from .agents/skills/open/SKILL.md; source-sha256: a8652cc35c284e40d2885f2a207c3e11c0196450ba2e02df8cfe59f689845bf0. -->
 
-Open a project binder and load its full context for a working session.
 
-## Usage
+# Open project
 
-```
-/open my-project
-/open website
-/open bookkeeping
-```
+1. Find the matching `desk/*/BINDER.md`, preferring an exact name or stable ID. Exclude closed examples unless explicitly requested.
+2. Read the binder, relevant area context, and the linked active `state/workstreams/*/WORKSTREAM.md`.
+3. Read only the artifacts needed to understand the current objective, open decisions, verification, and next action. Do not preload receipts or history.
+4. Present: project purpose, current truth, status, open decisions, important artifacts, verification state, and exactly one next action. For a closed workstream, report the terminal sentinel instead of inventing work.
+5. Flag missing links, divergent revisions, stale handoffs, or duplicated current status. Suggest `$doctor` for structural problems.
 
-The argument is a project name (matches binder directory name). Case-insensitive, partial matches OK.
-
-## Workflow
-
-### Step 1: Find the Binder
-
-Search for a binder directory matching the argument:
-- Try exact match first: `desk/{name}/BINDER.md`
-- If your org uses a prefix convention (e.g., `acme-`), also try `desk/{prefix}{name}/BINDER.md`
-- Then try partial match: `desk/*{name}*/BINDER.md`
-- If no match found, list available binders and ask which one.
-- Skip `desk/z_archive/` unless the user explicitly asks to open an archived binder.
-
-### Step 2: Read BINDER.md
-
-Read the full BINDER.md. Extract:
-- Project name, status, type
-- External links (from frontmatter — Linear, Notion, GitHub, etc.)
-- Context section (key people, related resources)
-- Last Session (date, what happened, open items, next)
-
-### Step 3: Load Area Context
-
-Based on the binder's location or prefix:
-- If the binder relates to work → Read `areas/work/AREA.md` if not already loaded
-- Other binders → Load relevant area context if it exists
-
-### Step 4: List Binder Contents
-
-List all files in the binder directory (excluding BINDER.md itself). Show their names, frontmatter status, and type so the user knows what's available to work on.
-
-### Step 5: Present Resume Summary
-
-Display a concise orientation:
-
-```markdown
-## {Project Name}
-
-{one-liner description}
-
-**Status:** {status} | **Last session:** {date}
-
-### Where We Left Off
-{Last Session content — what happened, open items, next}
-
-### Files in This Binder
-- `{filename}` — {type} · {status}
-- ...
-
-What do you want to work on?
-```
-
-### Step 6: Session Tracking
-
-When the user finishes working on this binder (either explicitly says so, or moves to a different topic), prompt two things:
-
-1. "Want me to update the Last Session in BINDER.md?"
-2. "Anything the system got wrong, or an insight worth capturing? (Goes to `memory/corrections/`)"
-
-**BINDER.md update** — If yes, update the Last Session block with:
-- Today's date
-- What happened this session
-- What's still open
-- What to do next
-
-If `.git/` exists, commit the BINDER.md update.
-
-**Correction capture** — If the user notes a correction, create a new file in `memory/corrections/` with this format:
-
-```yaml
----
-date: YYYY-MM-DD
-domain: tooling | writing | architecture | workflow | naming | conventions
-status: open
-source: session
----
-
-## What happened
-Describe what was suboptimal.
-
-## Should have been
-Describe what the correct behavior should have looked like.
-
-## Why
-Record the root cause or relevant context.
-```
-
-## Tools Used
-
-- Glob, Read (find and parse binders)
-- Edit (update Last Session)
-- Bash (git commit, if `.git/` exists)
+Opening is read-only. Do not update a binder merely because it was viewed, and do not require Git.

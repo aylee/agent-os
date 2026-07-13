@@ -1,188 +1,189 @@
 # Maintainer Workflow
 
-work-os is a public starter repo for PMs, founders, and other knowledge
-workers. This guide is the canonical workflow for maintaining,
-syncing, auditing, and publishing the repo. It should be enough to
-maintain work-os without private `alex-os` docs.
+Agent-OS is a public, filesystem-first starter for people who work with AI
+agents. This guide is the canonical workflow for repo-wide maintenance,
+portable pattern review, audit, and release.
 
-Start here when you are:
+The public repository must stand on its own. Private source-workspace context
+may inspire a pattern but cannot be required to understand, operate, or
+maintain Agent-OS.
 
-- changing repo-wide contracts or starter positioning
-- refreshing shipped demo content
-- porting a pattern from `alex-os`
-- cutting a public starter refresh or release
+## Maintainer source-of-truth map
 
-Use this guide with `library/guides/maintainer-hygiene.md`, which
-covers the public-hygiene audit in more detail.
+- README.md owns public positioning and quickstart.
+- AGENTS.md owns the compact cross-runtime contract.
+- docs/agent-guide.md owns detailed routing.
+- docs/state-protocol.md owns portable-state schemas and write behavior.
+- library/guides/maintainer-workflow.md owns this maintenance loop.
+- library/guides/maintainer-hygiene.md owns public-content checks.
+- state/workstreams/ owns resumable maintainer execution state.
+- memory/decisions/ owns durable rationale when the diff is not enough.
 
-## Where maintainer knowledge lives
-
-- `library/guides/maintainer-workflow.md` is the canonical maintainer
-  workflow and upstream-sync runbook.
-- `library/guides/maintainer-hygiene.md` documents the audit and
-  allowlist rules for public demo hygiene.
-- `AGENTS.md` and `docs/agent-guide.md` are the shared repo contract for
-  Claude Code, Codex, and human maintainers.
-- `memory/decisions/` holds durable maintainer decisions when the
-  rationale will not be obvious from the diff alone.
-- `memory/corrections/` holds misses or cleanup follow-ups that should
-  change future maintainer behavior.
-- `cc_state/` is local working state for active sync notes, plans, and
-  traces. It is never the canonical source of truth.
-
-## How agents should use this guide
-
-- Read this guide before making repo-wide, release-facing, or
-  upstream-sync changes.
-- Prefer the smallest file set that makes the workflow legible in
-  public.
-- If a change updates the maintainer process itself, update this guide
-  and any entry-point docs in the same commit.
-- If a decision needs to persist beyond the current session, write it to
-  `memory/decisions/` instead of leaving it in `cc_state/`.
-
-If a maintainer cannot explain a change from work-os alone, the change
-is not ready for the public repo.
+Do not leave a durable maintainer decision only in a runtime plan, chat, or
+handoff.
 
 ## Canonical maintenance loop
 
-1. Start from the public contract. Re-read `README.md`, `AGENTS.md`, and
-   `docs/agent-guide.md` when a change affects onboarding, repo
-   structure, or cross-tool behavior.
-2. Define the public outcome in work-os terms. The change should make
-   the starter clearer, more reusable, or easier to operate for PMs and
-   founders.
-3. Route the change to the right place. Use `library/guides/` for
-   maintainer or user docs, `library/templates/` for reusable shells,
-   `desk/` and `areas/` for coherent fictional demo content, and
-   `memory/` for durable learnings.
-4. Run the hygiene and review checks before publishing.
-5. Commit the scoped change. Publish only after the public diff is
-   understandable without private `alex-os` context.
+1. Read README.md, AGENTS.md, agent-os.yaml, and the relevant canonical guide.
+2. Open or create a workstream only when the change spans sessions or agents.
+3. Define the public outcome and observable done state.
+4. Route each change to its owner of record.
+5. Update neutral policy before generated runtime adapters.
+6. Run objective hygiene, state, link, adapter, and diff checks.
+7. Test core behavior without Git and with a generic file-capable agent.
+8. Update the workstream snapshot and create a receipt for that revision transition.
+9. Commit, push, tag, or publish only when explicitly requested.
 
-## `alex-os` and `work-os`
+A maintainer unable to explain a change from this repository alone has not
+finished the public adaptation.
 
-`alex-os` is an upstream source of patterns, not an alternate source of
-truth for this repo. work-os must stand on its own as a public starter.
+## Porting from another source
 
-### Patterns that are portable
+Treat external repositories as evidence and pattern sources, never silent
+policy owners.
 
-- repo structure or binder/area/memory patterns that improve the public
-  workflow
-- tool-neutral agent contracts and routing rules
-- reusable templates, scripts, and checklists that do not depend on
-  private context
-- workflow examples whose shape is useful and can be rewritten as
-  coherent fictional starter content
+Classify each candidate:
 
-### Patterns that must be adapted before porting
+- port now,
+- port after rewrite,
+- keep external,
+- or reject.
 
-- docs that mention personal habits, company context, internal cadence,
-  or private tooling
-- examples that assume a private workspace, private links, or user
-  history
-- tool-specific instructions that need to be translated into
-  cross-tool repo guidance
-- demo content that needs to match the current PM/founder starter voice
-  and fictional workspace
+Ask:
 
-### Material that should never port directly
+1. What public Agent-OS problem does it solve?
+2. Is the value in the pattern, example, or exact implementation?
+3. Which public file should own the result?
+4. What identity, path, runtime, integration, or private-history assumptions
+   must be removed?
+5. Does it work without Git and without the source repository?
+6. What is the smallest useful version?
+7. What objective test proves it landed safely?
+8. What license or attribution obligations apply?
 
-- real names, companies, client work, private URLs, credentials, or
-  integration secrets
-- raw personal memory, working notes, backlogs, or session exports
-- docs that require access to `alex-os` or other private context to make
-  sense
-- internal-only workflows that would turn work-os into a personal
-  operating system instead of a reusable public starter
+Reimplement an idea rather than copying text when provenance or licensing is
+unclear.
 
-## Interactive sync review
+## Portable patterns
 
-When reviewing `alex-os` in a live session, walk the tree top-down and
-classify each candidate as `port now`, `port after rewrite`, or `leave
-in alex-os`.
+Usually portable after review:
 
-Ask the same questions for every candidate:
+- filesystem routing and owner-of-record rules,
+- progressive-disclosure guidance,
+- runtime-neutral skill procedures,
+- generic templates and state schemas,
+- safe read-only validators,
+- fictional examples rewritten for the public profile.
 
-1. What public problem would this solve in work-os?
-2. Is the value in the pattern, the example content, or the exact file?
-3. Where would the public version live: repo contract, guide, template,
-   script, skill, demo content, or nowhere?
-4. What private context must be stripped or rewritten before this can
-   ship?
-5. Does the result preserve the PM/founder starter positioning?
-6. What is the lightest public version worth bringing over?
-7. How will we verify that it landed cleanly in work-os?
+Usually requires substantial adaptation:
 
-Default triage by area:
+- personal preferences or company cadence,
+- hard-coded home-directory paths,
+- Git-only workflows,
+- Claude- or Codex-specific assumptions,
+- mandatory integrations,
+- session export and global runtime installation,
+- macOS services or privileged machine setup.
 
-- root docs and repo contract: usually portable if they clarify public
-  workflow; rewrite any private references or internal assumptions
-- `.claude/skills/`: port only skills that are broadly useful in the
-  public starter and do not depend on private data or internal systems
-- `library/guides/` and `library/templates/`: often portable after
-  sanitizing examples and tightening scope
-- `library/scripts/`: port safe repo-local automation; leave behind
-  scripts tied to private services, personal directories, or internal
-  tooling
-- `areas/` and `desk/`: port structure and patterns, not real history;
-  rewrite examples as coherent fictional starter content
-- `memory/`: almost never port directly; distill only reusable
-  decisions, corrections, or patterns into public docs
-- `cc_state/`, scratch files, local config, and integration secrets:
-  never port
+Never port directly:
 
-## Upstream-sync runbook
+- credentials, private links, client or company data,
+- raw personal transcripts and memory,
+- unredacted working notes,
+- runtime caches and indexes,
+- code that deletes or overwrites unowned global configuration.
 
-### 1. Source selection
+## State during maintenance
 
-- Choose a small, explicit pattern or improvement from `alex-os`, not a
-  bulk copy.
-- Prefer changes that strengthen the public PM/founder starter:
-  onboarding, structure, reusable templates, tool-neutral agent
-  behavior, or safe automation.
-- Skip changes whose value depends on private history or private docs.
-- Capture the sync intent in the commit series or a local
-  `cc_state/{topic}-notes.md` file while the work is active.
+Use state/workstreams/<slug>/WORKSTREAM.md as the sole resumable snapshot.
+Keep only the six canonical sections and exactly one next action.
+For a closed workstream, use the exact `None — closed.` terminal sentinel
+instead.
 
-### 2. Adaptation review
+Use receipts for workstream-transition evidence. Create a handoff only for a real agent,
+runtime, machine, or context boundary. Do not generate a next-session brief at
+every closeout and do not create a state archive.
 
-- Rewrite the change in work-os terms before editing: what public
-  problem does it solve, and where should that knowledge live?
-- Remove or replace private names, links, schedules, and assumptions.
-- Convert personal examples into coherent fictional demo content, or
-  move the idea into templates or guides if examples would imply real
-  history.
-- Check starter positioning. The result should still read like a public
-  starter for PMs and founders, not a dump of `alex-os` internals.
-- When the rationale is non-obvious or changes maintainer policy, add a
-  durable note in `memory/decisions/`.
+## Change review
 
-### 3. Hygiene and audit checks
+Review at the risk level of the change:
 
-- Run `python3 library/scripts/audit_public_hygiene.py`.
-- Review the diff for leaked private context, placeholder residue, and
-  demo-story drift across `areas/`, `desk/`, and `memory/`.
-- Confirm any new generic scaffolding belongs only in setup-owned files
-  or reusable templates.
-- Verify repo-wide contract changes also updated the relevant shared
-  docs.
+- identity/docs: stale names, links, public story, runtime claims,
+- state: schema, concurrency, conflict recovery, privacy, restore,
+- skills: trigger precision, invocation class, permissions, references,
+  generated parity, provenance,
+- setup/install: previews, non-destructive ownership, global settings,
+- cloud sync: partial files, conflict preservation, no last-writer-wins,
+- release: ZIP operation without .git, paths with spaces, clean demo content.
 
-### 4. Commit and publish
+Keep unrelated cleanup out of the same change.
 
-- Commit the work with a scoped message that explains the public change,
-  not the private source.
-- Keep commits reviewable. Separate broad demo rewrites from maintainer
-  or runbook changes when possible.
-- Before a public push or tag, make sure the repo is understandable from
-  work-os alone.
-- Push or tag only when ready. work-os does not depend on a private
-  `alex-os` publish step.
+## Verification
 
-## Lightweight publish checklist
+Minimum:
 
-- Canonical docs still point to the right maintainer workflow.
-- Demo content remains fictional and coherent.
-- The hygiene audit passes.
-- The diff is reviewable without private context.
-- Any durable policy change is captured in `memory/decisions/`.
+~~~bash
+python3 library/scripts/agent_os_doctor.py --strict
+python3 library/scripts/audit_public_hygiene.py
+~~~
+
+When Git is available:
+
+~~~bash
+git diff --check
+~~~
+
+The doctor validates required files, local links, portable state, cloud
+conflict names, and runtime adapters without requiring Git or third-party
+packages. A check named in public documentation must exist and be safe to run.
+
+Manual acceptance:
+
+- A generic agent reads AGENTS.md, opens a binder and linked workstream, and
+  reports the correct next action.
+- The same agent updates a disposable restored copy and creates a valid
+  receipt.
+- The workflow succeeds with .git absent.
+- Cloud-conflicted copies are preserved rather than silently reconciled.
+- Portable files contain no credentials, raw transcripts, hostnames, or
+  absolute paths.
+
+## Release workflow
+
+1. Freeze writers and create an out-of-band backup.
+2. Confirm the public name Agent-OS and agent-os identifiers are current.
+3. Keep predecessor names and retired state-path terms only in
+   migration/history material.
+4. Run all objective checks and review generated adapters.
+5. Build a release copy without caches, secrets, private config, local state,
+   or .git.
+6. Restore that copy into an empty path containing spaces.
+7. Run the generic-agent and supported-runtime smoke tests.
+8. Confirm the fictional profile remains coherent.
+9. Publish a release ZIP and GitHub template/fork path only after explicit
+   authorization.
+
+The public distribution is a one-time copy, ZIP, or fork. Agent-OS v1 does not
+ship an automatic updater, managed core, profile manager, daemon, or
+subscription service.
+
+Build and verify the ZIP with the standard-library helper, writing outside
+the live instance:
+
+~~~bash
+python3 library/scripts/build_release.py build --root . --destination "/tmp/Agent-OS Release" --version v1.0.0
+python3 library/scripts/build_release.py verify "/tmp/Agent-OS Release/agent-os-v1.0.0.zip"
+python3 library/scripts/smoke_gitless.py
+~~~
+
+## Repository rename
+
+The hosted repository rename is a separate external action:
+
+1. Tag the final predecessor release before the rename.
+2. Rename the hosted repository to agent-os.
+3. Update remotes, badges, links, examples, and release metadata.
+4. Publish library/guides/migrating-from-work-os.md.
+5. Verify redirects without relying on them as the only current link.
+
+Do not claim the hosted rename is complete until it has actually succeeded.

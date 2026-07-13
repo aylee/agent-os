@@ -1,0 +1,13 @@
+schema_version: 1
+id: recent
+version: 1.0.0
+invocation: model
+source: agent-os
+source_sha256: 6a57fe3717934d24549a0f70d5c0563f55242295133b905e97fdbcc8bae1732b
+permissions:
+  - read-files
+  - optional-git
+effects:
+  - workspace-read
+  - optional-git-read
+confirmation: not-required

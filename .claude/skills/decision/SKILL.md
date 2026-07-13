@@ -1,54 +1,19 @@
 ---
 name: decision
-description: Record a decision with full context, options considered, and rationale.
-disable-model-invocation: true
+description: Record a durable decision with context, options, rationale, consequences, and a future review trigger. Use when the user asks to document a choice that has actually been made; do not trigger for an unresolved question.
 ---
+<!-- Generated from .agents/skills/decision/SKILL.md; source-sha256: c0763dc20089909d3d4ddbcb7a77f6d8bfea8298f00a6c21559feefdd12486fc. -->
 
-Record a decision with full context and rationale.
 
-## Usage
+# Decision
 
-```
-/decision which support tool to use
-/decision api versioning strategy for external api
-```
+1. Read the owner binder, active workstream, related artifacts, and `library/templates/decision.md`.
+2. Distinguish a real decision from an unresolved question. If the decision has not been made, capture it in the workstream instead of fabricating an outcome.
+3. Record context, decision, considered alternatives, rationale, consequences, reversibility, owner, and revisit trigger.
+4. Store project-specific decisions in the binder. Store truly cross-project, durable decisions in `memory/decisions/`. Link rather than duplicate.
+5. Link the decision from the workstream artifact index when it affects active work. Do not create a receipt for the decision document.
 
-## Workflow
+If linking the artifact changes the workstream, follow the state protocol and
+create a receipt only for that workstream revision transition.
 
-### Step 1: Load Calibration Material
-
-Before writing, read:
-- `library/reference/me.md` — voice principles
-
-**Draft mandate:** Focus on substance, coverage, and argument structure. The template
-handles formatting. Get the thinking right — breadth and depth matter more than polish
-in v1. Voice and formatting refinement happen in `/editor`.
-
-### Step 2: Gather Context
-
-- Ask about the decision: What was decided? Who was involved? What were the alternatives?
-- Search existing docs in `desk/` and `memory/decisions/` for related decisions or research
-- If `.claude/notion.yaml` is configured: use `notion-search` if relevant context lives in Notion
-
-### Step 3: Create the Decision Record
-
-- Read `library/templates/decision.md` for the template structure (if it exists)
-- Save to `memory/decisions/` with format: `YYYY-MM-DD-brief-description.md`
-- **If the decision relates to an active binder project**, also note the decision in that binder's Last Session block when updating it at session end
-- Fill in all sections:
-  - Context: What led to this decision
-  - Options: As a table (Option | Pro | Con)
-  - Decision: Bold decision line with rationale. `**Decision:** Option B. It simplifies rollout and keeps support load low.`
-  - Attribution: `Per Marcus Chen: *"Path versioning is obvious to partners and easy to support."*` if a stakeholder drove the decision
-  - Consequences: What changes as a result
-
-### Step 4: Writing Style
-
-- Options in a comparison table, not separate subsections
-- Decision framed as: Option A / Option B -> **Decision:** Option B. It keeps the tradeoff explicit and the recommendation easy to scan.
-- Be concise but complete — someone reading this in 6 months should understand why
-
-## Tools Used
-
-- Read, Write, Glob (file operations)
-- Notion MCP: `notion-search`, `notion-fetch` (context gathering — only if `.claude/notion.yaml` is configured)
+Use the date of the actual decision. Separate evidence from inference and do not retrofit certainty.

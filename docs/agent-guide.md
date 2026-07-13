@@ -1,159 +1,267 @@
 # Agent Guide
 
-Detailed shared guidance for agents working in `work-os`.
+This is the detailed shared guide for agents operating the public Agent-OS
+starter. AGENTS.md stays compact; this file explains how to navigate the
+filesystem without flooding context or creating competing sources of truth.
 
 ## Purpose
 
-work-os is a public starter repo for PMs, founders, and other knowledge
-workers who want a structured workspace for agent-assisted planning,
-writing, and project coordination. The repo is intentionally
-markdown-first. It is not a dump of one person's private operating
-system.
+Agent-OS is a portable, Markdown-first operating system for agent-assisted
+knowledge work. A release copy must remain useful:
 
-The public contract has two goals:
-- A fresh clone should be useful immediately via fictional demo content.
-- Personalization should happen in setup-owned files, not in repo-wide
-  contracts.
+- without Git,
+- without a database or daemon,
+- without an online integration,
+- in a local or synchronized folder,
+- through Claude Code, Codex, or a generic file-capable agent.
 
-## First Reads
+The shipped workspace is fictional. Personalization changes user-owned
+content; it does not turn private history into public examples.
 
-Start with these files:
-- `README.md` for the public quickstart and folder overview
-- `AGENTS.md` for always-on repo invariants
-- `areas/work/AREA.md` and `areas/work/plans.md` when the topic is
-  current work state
+## Orientation sequence
 
-## Repo Routing
+Read in this order:
 
-Load the smallest relevant surface first.
+1. AGENTS.md for invariants and safety.
+2. agent-os.yaml for the instance and state boundary.
+3. The smallest task-specific entry point.
+4. Deeper references only when the entry point links them or the task requires
+   them.
 
-| Topic | Read |
-| --- | --- |
-| A specific project | `desk/{project}/BINDER.md` |
-| Work priorities and context | `areas/work/AREA.md` |
-| Weekly focus | `areas/work/plans.md` |
-| Commitments and follow-ups | `areas/work/commitments.md` |
-| Backburner ideas | `areas/work/backburner.md` |
-| Writing and editing defaults | `library/reference/me.md` and `library/reference/writing-guide.md` |
-| File naming and lifecycle rules | `library/reference/conventions.md` |
-| Repo-wide maintenance, publishing, or upstream sync | `library/guides/maintainer-workflow.md` and `library/guides/maintainer-hygiene.md` |
-| Past decisions | `memory/decisions/` |
-| Open corrections | `memory/corrections/` |
-| Session history | `memory/sessions/` |
+Do not read every binder, workstream, receipt, memory file, guide, and skill.
+Progressive disclosure is a reliability mechanism, not just a context-saving
+preference.
 
-## Folder Model
+## Routing map
 
-### `desk/`
+| Topic | Owner of record | Notes |
+| --- | --- | --- |
+| Project identity and durable context | desk/<project>/BINDER.md | Read before acting on a named project |
+| Current project execution | Linked WORKSTREAM.md | Owns current truth and one next action |
+| Domain responsibilities and priorities | areas/<area>/ | Durable cross-project context |
+| Reusable references and templates | library/ | Load only relevant files |
+| Durable decision rationale | memory/decisions/ | Point-in-time rationale, not live status |
+| Corrections and periodic reviews | memory/corrections/ and memory/reviews/ | Curated learning loop |
+| Lifecycle evidence | state/receipts/ | Immutable and best-effort |
+| Boundary continuation | state/handoffs/ | Optional, revision-anchored |
+| Machine-private runtime data | External local state | Never store inside the portable root |
 
-Project binders live here. A binder is a directory with a `BINDER.md`
-manifest plus any briefs, specs, research, and supporting artifacts for
-that project.
+## Folder model
 
-Rules:
-- Keep project-specific files inside the binder that owns them.
-- Use `desk/z_archive/` for completed binders that should stay intact.
-- When a user asks about a project, read the binder before inventing new
-  context.
+### desk/
 
-### `areas/`
-
-Areas hold durable domain context. In the current starter repo, `work/`
-is the main area and anchors weekly planning, commitments, and strategic
-context.
-
-### `library/`
-
-`library/` contains reusable assets:
-- `reference/` for durable reference material
-- `templates/` for reusable document shells
-- `guides/` for user education and setup docs
-- `scripts/` for utility scripts
-- `dotfiles/` for optional config files
-
-### `memory/`
-
-Committed memory lives here:
-- `corrections/` for structured learnings and misfires
-- `decisions/` for point-in-time rationale
-- `reviews/` for weekly review output
-- `sessions/` for exported transcripts
-
-This is durable, committed memory. It is distinct from `cc_state/`.
-
-## Demo Content and Personalization
-
-Shipped content under `areas/`, `desk/`, and parts of `memory/` is demo
-data. Treat it as fictional starter material.
+A project binder is a directory with BINDER.md plus its briefs, specs,
+research, and other durable artifacts.
 
 Rules:
-- Do not introduce real personal or company data into committed example
-  files unless the user explicitly wants to personalize the repo.
-- Prefer keeping public examples coherent and obviously fictional.
-- Leave templates generic.
-- Use `/setup` or direct edits to personalize setup-owned files such as
-  `library/reference/me.md`, area docs, and binders.
 
-Setup-owned starter files and reusable templates may stay generic.
-Shipped examples should not. The current placeholder and public-demo
-hygiene audit lives at `library/scripts/audit_public_hygiene.py`; the
-canonical maintainer workflow lives in
-`library/guides/maintainer-workflow.md`, and the audit details live in
-`library/guides/maintainer-hygiene.md`.
+- Keep project-specific artifacts inside their binder.
+- BINDER.md describes the project, important links, and durable context.
+- Link to the active workstream instead of copying its status or next action.
+- Read the binder before inventing context about a named project.
+- Ask before creating a durable binder for a one-off request.
+- desk/z_archive/ may retain completed fictional projects; it is a binder
+  lifecycle convention, not operating-state storage.
 
-## cc_state
+Create binders from `library/templates/binder.md`. Binder v1 frontmatter has
+exactly these required fields:
 
-`cc_state/` is local working state shared by Claude Code and Codex.
-Create it locally per clone. Keep it out of git.
+~~~yaml
+---
+schema_version: 1
+id: "binder-project-slug"
+status: active
+started_at: "2026-04-06"
+workstream: "state/workstreams/project-slug/WORKSTREAM.md"
+---
+~~~
 
-Recommended file types:
-- `{topic}-plan.md` for multi-session plans
-- `{feature}-trace.md` for decision traces during implementation
-- `{topic}-notes.md` for working notes
-- `{topic}-spike.md` for throwaway exploration
+`id` is `binder-<directory-slug>`. `status` is `active`, `parked`, or
+`closed`. Active and parked binders point to an existing workspace-relative
+workstream; a closed binder may use `workstream: null`. The body keeps the
+exact sections `Project`, `Purpose`, `Durable Context`, `Artifacts`, and
+`Active State`, in that order. Active State is a pointer, never a copy of
+current truth or a next action. Artifact entries use paths relative to the
+binder; frontmatter workstream paths remain relative to the workspace root.
 
-Rules:
-- Keep only active material there.
-- Do not commit `cc_state/` contents.
-- Distill durable outcomes into repo docs, review files, or commit
-  messages.
-- Delete throwaway files when they stop being useful.
-- Do not create a repo-local archive under `cc_state/`.
+### areas/
 
-## Working Style
+Areas hold durable responsibilities and cross-project context. The starter's
+work area anchors weekly plans, commitments, and backburner items. Those files
+can remain useful without any external project-management system.
 
-- Ask before destructive actions such as deleting files, force pushes,
-  or removing example content.
-- Routine read-only exploration is fine.
-- Prefer updating the smallest relevant file set.
-- Keep repo-wide contracts tool-neutral where possible.
-- If a change affects both Claude Code and Codex behavior, update
-  `AGENTS.md` or this guide before adding tool-specific instructions.
-- For repo-wide maintainer changes or `alex-os` syncs, follow
-  `library/guides/maintainer-workflow.md`.
+### library/
 
-## Writing Workflow
+library/ contains:
 
-The repo's writing workflow is:
-1. Shape the request and scope.
-2. Draft with the appropriate template or skill.
-3. Iterate on substance in conversation.
-4. Polish with editing guidance and examples.
+- reference/ for durable preferences, conventions, and frameworks,
+- templates/ for reusable document and state shells,
+- guides/ for progressive-disclosure documentation,
+- scripts/ for safe repo-local utilities,
+- dotfiles/ for optional runtime configuration examples.
 
-Reference docs in `library/reference/` are shared inputs to that flow.
+Dotfiles are not the canonical home of skills. Canonical project skill sources
+live under .agents/skills/; runtime-specific copies are generated adapters.
 
-## Memory Workflow
+### state/
 
-The committed memory loop is:
-1. Capture session outputs, corrections, or decisions.
-2. Store them under `memory/`.
-3. Review patterns and improve the system.
-4. Apply the improvement in skills, docs, or conventions.
+state/ is portable operating state:
 
-Corrections should trend downward over time. Durable patterns belong in
-the committed repo, not in `cc_state/`.
+- workstreams/ contains bounded canonical snapshots,
+- receipts/ contains immutable transition evidence,
+- handoffs/ contains optional boundary packets.
 
-## Optional Integrations
+Read docs/state-protocol.md before writing here. Portable state is
+intentionally part of the instance. It may be tracked by Git, but does not
+depend on Git.
 
-External tools such as Notion are optional. If configured, keep machine
-readable integration settings under `.claude/` and avoid duplicating
-private links or secrets across the repo.
+### memory/
+
+memory/ is curated and durable:
+
+- decisions/ for rationale that should outlive current work,
+- corrections/ for reusable learnings and misfires,
+- reviews/ for periodic reflection.
+
+Portable session export is outside the v1 contract, including automatic
+"sanitized" summaries. Raw and generated session material stays in external
+local state. A person or agent may deliberately promote a reviewed decision,
+correction, review, or reusable lesson. Current execution state belongs in a
+workstream, not memory.
+
+## Workstream lifecycle
+
+Create a workstream when work must resume across sessions or agents. Do not
+create one for every short conversation.
+
+1. Use library/templates/workstream.md.
+2. Give it a stable ID and relative binder link when applicable.
+3. Keep only objective, current truth, open decisions, artifact index,
+   verification, and one next action.
+4. Increase revision after each successful update.
+5. Create a receipt for each successful workstream revision transition, not
+   for ordinary document edits.
+6. Set status to parked when resumable but not current, blocked only for a
+   named external condition, and closed when deliberately complete.
+
+Do not create a state archive tree or append a session diary. Close or distill
+instead.
+
+## Handoff policy
+
+Ordinary closeout updates the canonical workstream and creates a receipt. It
+does not require a separate continuation brief.
+
+Create a handoff only for a real boundary:
+
+- another runtime or agent will continue,
+- work moves to another machine,
+- the context window is ending before continuation,
+- or parallel workers need an explicit scoped transfer.
+
+The handoff points to artifacts and the exact base revision. It never replaces
+the workstream, and it is never edited when consumed.
+
+## Cloud synchronization
+
+Dropbox, Google Drive, iCloud, and similar providers synchronize files; they
+do not provide transactional state coordination.
+
+Agent-OS v1 therefore permits one active writer:
+
+1. Wait for sync before editing.
+2. Re-check the workstream revision.
+3. Write and verify the snapshot.
+4. Create a uniquely named receipt.
+5. Wait for sync before switching devices or runtimes.
+
+If a conflicting copy appears, preserve every version and follow
+library/guides/cloud-sync.md. Never auto-merge current state.
+
+## Local state and privacy
+
+agent-os.yaml contains a local-state key, not a secret. The runtime uses it to
+resolve an external directory for credentials, raw transcripts, indexes,
+caches, locks, integration settings, and logs.
+
+Portable files must:
+
+- use workspace-relative links,
+- remain understandable when local state is unavailable,
+- exclude secrets and private integration tokens,
+- exclude raw prompts, hidden reasoning, and verbose tool output,
+- avoid symlink dependencies on machine-local paths.
+
+See docs/state-protocol.md and library/guides/backup-and-restore.md.
+
+## Runtime neutrality
+
+AGENTS.md and neutral docs own policy. Skills encode procedures:
+
+- .agents/skills/ is the canonical project skill source,
+- .claude/skills/ is a generated Claude Code projection,
+- user-global skill collections are optional and outside this instance.
+
+Claude and Codex should expose equivalent outcomes, even when invocation
+syntax or metadata differs. A generic agent follows
+docs/generic-agent-guide.md directly.
+
+Do not claim full parity for an untested runtime. Claim protocol compatibility
+when it can read the contract and safely follow the state rules.
+
+## Gitless behavior
+
+When Git is unavailable:
+
+- use file modification time only to suggest recent candidates,
+- inspect files directly rather than relying on diffs,
+- write durable state and review artifacts normally,
+- skip commit and PR steps without treating closeout as failed,
+- use the documented backup mechanism for recovery.
+
+When Git is present, it remains optional history and contribution tooling.
+Never infer permission to commit, push, or publish from a state update.
+
+## Demo content and setup
+
+Shipped files under areas/, desk/, state/, and parts of memory/ form a static
+fictional snapshot dated 2026-04-06. It is an explorable example, not a claim
+about the current date. Keep the story coherent and clearly non-personal.
+
+Setup may personalize:
+
+- agent-os.yaml,
+- library/reference/me.md,
+- area context and planning files,
+- demo binders and workstreams,
+- optional local integration configuration.
+
+Before replacing examples, show the affected paths and obtain confirmation.
+Do not rewrite AGENTS.md or canonical protocol docs with personal preferences.
+
+## Working and writing style
+
+For a document task:
+
+1. Shape the request and done state.
+2. Load the owning binder and only relevant references.
+3. Draft from a template when one fits.
+4. Iterate on substance.
+5. Edit for clarity and voice.
+6. Update current state only if the work is multi-session.
+
+For repo maintenance:
+
+1. Read library/guides/maintainer-workflow.md.
+2. Keep public changes understandable without private source-workspace context.
+3. Update canonical docs before runtime-specific adapters.
+4. Run the public-hygiene audit and relevant state/link checks.
+
+## Safety
+
+- Ask before destructive deletion, external publication, whole-binder moves,
+  history rewriting, or replacing divergent state.
+- Preserve unrelated user changes in a dirty workspace.
+- Prefer reversible, scoped changes.
+- Do not invent credentials, integration results, verification, or history.
+- State what was verified and what remains uncertain.

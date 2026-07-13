@@ -1,70 +1,20 @@
 ---
 name: morning
-description: Daily briefing — here's where you are and what matters today.
-disable-model-invocation: true
+description: Produce a concise daily briefing from current Agent-OS priorities, commitments, and workstream state. Use when the user asks for a morning brief, today's focus, or a start-of-day orientation; use desk for a fuller cross-project review.
 ---
+<!-- Generated from .agents/skills/morning/SKILL.md; source-sha256: 696c390d275b83587e5b41787a55a2b596b8788ddc3d1838b2a13e35fbd18cb6. -->
 
-Daily briefing. Reads weekly plan, binders, and goals to produce a "here's where you are" briefing. Lighter than `/desk` — no curation flow, just synthesis.
 
-## Usage
+# Morning
 
-```
-/morning
-```
+Read weekly plans, active binders and linked workstreams, current commitments, and recent high-signal receipts.
 
-## Workflow
+Return:
 
-### Step 1: This Week's Intentions
+- where things stand;
+- what changed since the last meaningful checkpoint;
+- today’s time-sensitive commitments;
+- blocked or conflicting work;
+- one recommended primary focus and one fallback.
 
-Read `areas/work/plans.md` -> `## This Week`.
-
-If present and fresh, display as the anchor.
-If empty or stale, note it and suggest running `/desk` for the weekly curation flow.
-
-### Step 2: Active Binders
-
-Glob `desk/*/BINDER.md` (exclude `desk/z_archive/`). Read each and extract:
-- Project name, status, Last Session date, Next action
-
-Flag any active binder with Last Session 14+ days old as **stale**.
-
-### Step 3: Goal Cross-Reference
-
-If `areas/work/AREA.md` has a Big Rocks or Goals section, read it. For each goal with linked projects:
-- Check if the linked binder was touched recently (from Step 2 Last Session dates)
-- Flag misalignment: goal deadline approaching but linked project stale
-
-If `.claude/notion.yaml` is configured and has a Goals database URL, optionally fetch current goals for cross-reference.
-
-If all projects are active, skip this section.
-
-### Step 4: Output
-
-```markdown
-## This Week
-{plans.md contents, or "No weekly plan set — run /desk to curate."}
-
-## Today
-Based on this week's plan and desk state:
-1. {suggestion — concrete, actionable}
-2. {suggestion}
-3. {suggestion}
-
-## Attention
-- {Stale: project/ (not touched in N days)}
-- {Misalignment: Goal X depends on project Y, last touched N days ago}
-```
-
-Omit any Attention items that don't apply. If nothing needs attention, omit the section entirely.
-
-## What This Skill Does NOT Do
-
-- No weekly curation (that's `/desk`)
-- No correction synthesis (that's `/review`)
-- No writing to files — this is read-only
-
-## Tools Used
-
-- Glob (find binders)
-- Read (areas/work/plans.md, areas/work/AREA.md, binder files)
-- Bash (date calculations for staleness)
+Prefer canonical snapshots over old handoffs, receipts over unreliable mtimes, and current facts over activity volume. Keep the briefing short. Do not rewrite plans or state unless asked.

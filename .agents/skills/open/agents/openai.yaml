@@ -1,0 +1,6 @@
+interface:
+  display_name: "Open Project"
+  short_description: "Open a binder and resume linked state"
+  default_prompt: "Use $open to open the relevant project binder and resume its linked workstream."
+policy:
+  allow_implicit_invocation: true

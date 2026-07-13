@@ -104,10 +104,10 @@ Recurring patterns from writing specs, research, and working with engineering.
 - **Quantify when possible.** "$50K/year" and "49% completion rate" are actionable. "It costs a lot" is not.
 - **Search before writing anything.** Don't duplicate research that already exists.
 
-### Version Control
+### Document Evolution
 
-- **Version docs with suffixes (-v1, -v2)**, not git branches. Keeps evolution visible in the directory listing. Git tracks fine-grained changes within each version.
-- **Commit often with descriptive messages.** Future you wants to see "Add phased rollout to spec" not "update docs."
+- **Version major review artifacts with suffixes (-v1, -v2).** This keeps meaningful snapshots visible in an ordinary directory listing.
+- **Use descriptive checkpoint notes when history tooling is available.** Name the outcome, not a generic "update."
 
 ### Eng Handoff
 

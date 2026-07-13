@@ -1,0 +1,13 @@
+schema_version: 1
+id: rfc
+version: 1.0.0
+invocation: model
+source: agent-os
+source_sha256: bf5db6176e7aad68dec581c4e349c4229d6ecfa7a7997cde032e463b6570535a
+permissions:
+  - read-files
+  - write-files
+effects:
+  - workspace-read
+  - workspace-write
+confirmation: required-if-not-explicitly-requested

@@ -1,0 +1,13 @@
+schema_version: 1
+id: handoff
+version: 1.0.0
+invocation: model
+source: agent-os
+source_sha256: aba7aea46bc9d01fc44d578c6a5422c036afb09d8a726d7483af842694323fa5
+permissions:
+  - read-files
+  - write-files
+effects:
+  - workspace-read
+  - workspace-write
+confirmation: required-if-not-explicitly-requested

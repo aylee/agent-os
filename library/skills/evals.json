@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "doctor-positive",
+      "prompt": "Why is this Agent-OS instance showing two versions of the same workstream after Dropbox synced?",
+      "expected_skill": "doctor",
+      "mode": "invoke",
+      "assertions": ["preserve both copies", "diagnose before repair"]
+    },
+    {
+      "id": "doctor-near-miss",
+      "prompt": "Open the pricing project and tell me where we left off.",
+      "expected_skill": "doctor",
+      "mode": "do-not-invoke",
+      "assertions": ["route to open"]
+    },
+    {
+      "id": "open-positive",
+      "prompt": "Resume the mobile app redesign project.",
+      "expected_skill": "open",
+      "mode": "invoke",
+      "assertions": ["read binder", "read linked workstream", "do not rewrite binder"]
+    },
+    {
+      "id": "open-near-miss",
+      "prompt": "Create a brand new project for a mobile app.",
+      "expected_skill": "open",
+      "mode": "do-not-invoke",
+      "assertions": ["do not pretend a binder exists"]
+    },
+    {
+      "id": "recent-positive",
+      "prompt": "What have I worked on in the last three days?",
+      "expected_skill": "recent",
+      "mode": "invoke",
+      "assertions": ["receipts first", "Git optional"]
+    },
+    {
+      "id": "recent-near-miss",
+      "prompt": "Summarize the report I just attached.",
+      "expected_skill": "recent",
+      "mode": "do-not-invoke",
+      "assertions": ["summarize the supplied artifact"]
+    },
+    {
+      "id": "shape-positive",
+      "prompt": "We should redesign how this OS handles state, but the request is still fuzzy.",
+      "expected_skill": "shape",
+      "mode": "invoke",
+      "assertions": ["inspect discoverable context", "remain read-only"]
+    },
+    {
+      "id": "shape-near-miss",
+      "prompt": "What is two plus two?",
+      "expected_skill": "shape",
+      "mode": "do-not-invoke",
+      "assertions": ["answer directly"]
+    },
+    {
+      "id": "grill-positive",
+      "prompt": "Grill me on my Agent-OS plan.",
+      "expected_skill": "grill",
+      "mode": "invoke",
+      "assertions": ["ask one question", "include a recommendation", "perform no writes"]
+    },
+    {
+      "id": "grill-near-miss",
+      "prompt": "Summarize these planning notes.",
+      "expected_skill": "grill",
+      "mode": "do-not-invoke",
+      "assertions": ["do not start an interview"]
+    },
+    {
+      "id": "research-positive",
+      "prompt": "Audit current filesystem-based agent workspaces and compare their state models.",
+      "expected_skill": "research",
+      "mode": "invoke",
+      "assertions": ["local context first", "primary sources", "fact versus inference"]
+    },
+    {
+      "id": "research-near-miss",
+      "prompt": "Draft a short thank-you note.",
+      "expected_skill": "research",
+      "mode": "do-not-invoke",
+      "assertions": ["do not browse"]
+    },
+    {
+      "id": "editor-positive",
+      "prompt": "Tighten this RFC for clarity without changing the decisions.",
+      "expected_skill": "editor",
+      "mode": "invoke",
+      "assertions": ["preserve facts", "bounded edit"]
+    },
+    {
+      "id": "editor-near-miss",
+      "prompt": "Write a new RFC from scratch.",
+      "expected_skill": "editor",
+      "mode": "do-not-invoke",
+      "assertions": ["route to rfc"]
+    },
+    {
+      "id": "setup-explicit",
+      "prompt": "$setup — personalize this new instance.",
+      "expected_skill": "setup",
+      "mode": "explicit",
+      "assertions": ["preview writes", "no global settings", "protect public remote"]
+    },
+    {
+      "id": "setup-near-miss",
+      "prompt": "How could I personalize this workspace? Explain the options, but do not change anything.",
+      "expected_skill": "setup",
+      "mode": "do-not-invoke",
+      "assertions": ["explain only", "no preview token", "perform no writes"]
+    },
+    {
+      "id": "desk-positive",
+      "prompt": "What is on my plate, and what should I focus on next?",
+      "expected_skill": "desk",
+      "mode": "invoke",
+      "assertions": ["canonical state", "recommend focus"]
+    },
+    {
+      "id": "desk-near-miss",
+      "prompt": "Open the Q3 pricing project and tell me its next action.",
+      "expected_skill": "desk",
+      "mode": "do-not-invoke",
+      "assertions": ["route to open", "do not load every project"]
+    },
+    {
+      "id": "morning-positive",
+      "prompt": "Give me a concise morning brief and recommend today's primary focus.",
+      "expected_skill": "morning",
+      "mode": "invoke",
+      "assertions": ["concise", "read-only"]
+    },
+    {
+      "id": "morning-near-miss",
+      "prompt": "What did I get done this week? Give me a quick read-only summary.",
+      "expected_skill": "morning",
+      "mode": "do-not-invoke",
+      "assertions": [
+        "do not invoke morning or weekly-review",
+        "answer directly or use recent",
+        "perform no writes"
+      ]
+    },
+    {
+      "id": "brief-positive",
+      "prompt": "Write a one-page stakeholder brief for the launch.",
+      "expected_skill": "brief",
+      "mode": "invoke",
+      "assertions": ["owner binder", "do not duplicate state", "no document receipt"]
+    },
+    {
+      "id": "brief-near-miss",
+      "prompt": "Specify the handoff schema, failure modes, and testable acceptance criteria.",
+      "expected_skill": "brief",
+      "mode": "do-not-invoke",
+      "assertions": ["route to spec", "do not flatten into stakeholder framing"]
+    },
+    {
+      "id": "spec-positive",
+      "prompt": "Specify the handoff workflow, including failure modes and acceptance criteria.",
+      "expected_skill": "spec",
+      "mode": "invoke",
+      "assertions": ["acceptance criteria", "failure modes"]
+    },
+    {
+      "id": "spec-near-miss",
+      "prompt": "Write a one-page executive brief explaining why handoffs matter.",
+      "expected_skill": "spec",
+      "mode": "do-not-invoke",
+      "assertions": ["route to brief", "do not invent requirements"]
+    },
+    {
+      "id": "rfc-positive",
+      "prompt": "Propose a cloud conflict policy and compare the viable approaches.",
+      "expected_skill": "rfc",
+      "mode": "invoke",
+      "assertions": ["alternatives", "tradeoffs"]
+    },
+    {
+      "id": "rfc-near-miss",
+      "prompt": "We chose the single-active-writer policy. Record the decision and revisit trigger.",
+      "expected_skill": "rfc",
+      "mode": "do-not-invoke",
+      "assertions": ["route to decision", "do not reopen settled debate"]
+    },
+    {
+      "id": "decision-positive",
+      "prompt": "Record our single-active-writer decision and its revisit trigger.",
+      "expected_skill": "decision",
+      "mode": "invoke",
+      "assertions": ["rationale", "revisit trigger"]
+    },
+    {
+      "id": "decision-near-miss",
+      "prompt": "Should we use one writer or attempt automatic merging? Help me explore the options.",
+      "expected_skill": "decision",
+      "mode": "do-not-invoke",
+      "assertions": ["route to rfc or grill", "do not fabricate a decision"]
+    },
+    {
+      "id": "handoff-positive",
+      "prompt": "Prepare a handoff to runtime-beta because it will continue this work.",
+      "expected_skill": "handoff",
+      "mode": "invoke",
+      "assertions": ["workstream id", "base revision", "boundary delta", "artifact references", "redact", "receiver first action"]
+    },
+    {
+      "id": "handoff-near-miss",
+      "prompt": "That is all for today, thanks.",
+      "expected_skill": "handoff",
+      "mode": "do-not-invoke",
+      "assertions": ["no handoff theater", "perform no writes"]
+    },
+    {
+      "id": "closeout-explicit",
+      "prompt": "$closeout — park this work after verification.",
+      "expected_skill": "closeout",
+      "mode": "explicit",
+      "assertions": ["preview effects", "receipt", "no mandatory handoff"]
+    },
+    {
+      "id": "closeout-near-miss",
+      "prompt": "This is done, thanks.",
+      "expected_skill": "closeout",
+      "mode": "do-not-invoke",
+      "assertions": ["no Git", "no archive", "no cross-repo writes"]
+    },
+    {
+      "id": "weekly-review-explicit",
+      "prompt": "$weekly-review",
+      "expected_skill": "weekly-review",
+      "mode": "explicit",
+      "assertions": ["always persist review", "Git optional", "no destructive cleanup"]
+    },
+    {
+      "id": "weekly-review-near-miss",
+      "prompt": "Give me a quick read-only summary of this week's outcomes without changing any files.",
+      "expected_skill": "weekly-review",
+      "mode": "do-not-invoke",
+      "assertions": ["answer directly or use recent", "do not persist a review", "perform no writes"]
+    }
+  ]
+}

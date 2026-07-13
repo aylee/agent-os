@@ -1,0 +1,6 @@
+interface:
+  display_name: "Brief"
+  short_description: "Write or revise a project brief"
+  default_prompt: "Use $brief to write a decision-ready project brief from the available context."
+policy:
+  allow_implicit_invocation: true

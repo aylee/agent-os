@@ -1,95 +1,99 @@
 # Maintainer Hygiene
 
-Public demo content in work-os should stay polished, fictional, and
-free of setup residue.
+The public Agent-OS starter must remain polished, fictional, portable, and
+free of setup residue or private machine state.
 
-This guide covers the audit side of maintenance. For the canonical
-maintainer workflow, upstream-sync runbook, and publish checklist, start
-with `library/guides/maintainer-workflow.md`.
+Use this guide with library/guides/maintainer-workflow.md.
 
 ## Run the audit
 
-From the repo root:
+From the repository root:
 
-```bash
+~~~bash
 python3 library/scripts/audit_public_hygiene.py
-```
+~~~
 
-The script exits non-zero when it finds public-hygiene problems.
+The script exits non-zero when it finds objective public-hygiene problems.
+When Git is present, also run git diff --check.
 
-## What it checks
+## Public-content rules
 
-### Placeholder leakage
+- Shipped examples under areas/, desk/, state/, and memory/ form one coherent
+  fictional workspace.
+- Real names, companies, private URLs, credentials, hostnames, absolute paths,
+  raw transcripts, and private integration output do not belong in tracked
+  public content.
+- Templates and explicitly setup-owned starter files may contain obvious
+  placeholders; finished examples may not.
+- agent-os.yaml contains a fictional demo identity and a non-secret local
+  state key.
+- Portable state uses relative paths and contains no tool arguments, prompts,
+  or document-body copies in receipts.
 
-The audit scans tracked files plus non-ignored untracked files for
-common setup scaffolding markers: generic name and company placeholders,
-dummy email links, org-slug placeholders, and starter workspace URLs.
+## Demo structure
 
-Those markers are allowed only in files that are intentionally generic
-starter material.
+Review these together when the fictional story changes:
 
-### Demo structure
+- areas/work/AREA.md and planning files,
+- active and completed project binders,
+- shipped workstream snapshots,
+- example decisions or reviews.
 
-The audit also checks two coarse repo-level guardrails:
+Every active project directory with Markdown artifacts needs BINDER.md. Every
+resumable workstream needs one canonical WORKSTREAM.md with the exact state
+contract.
 
-- `areas/work/AREA.md` must explicitly describe the shipped company or
-  workspace as fictional.
-- Any project directory under `desk/` that contains markdown files must
-  include a `BINDER.md` manifest.
+## Intentional generic surfaces
 
-These checks are intentionally simple. They are there to catch obvious
-drift early, not to create release bureaucracy.
+Keep placeholder allowlists narrow. Valid examples include:
 
-## Intentional generic files
+- reusable files in library/templates/,
+- secret-free integration examples,
+- library/reference/me.md before personalization,
+- setup workflow instructions that must show field placeholders literally.
 
-Keep the allowlist small and reviewable. Today it includes only:
+Adding an allowlist path changes the public contract. Prefer a single file to
+a broad directory and update the audit plus this guide together.
 
-- `.claude/notion.yaml.example`
-- `.claude/skills/setup/SKILL.md`
-- `library/reference/me.md`
-- `library/templates/`
+## State hygiene
 
-Everything else in the shipped repo should read like finished public
-starter content, not like incomplete setup.
+For every shipped workstream:
+
+- required frontmatter is present,
+- exactly six canonical sections exist,
+- revision and timestamps are coherent,
+- binder and plan references are relative or null,
+- there is exactly one next action, or the exact closed sentinel,
+- current status is not duplicated into a binder or handoff.
+
+Receipts use unique filenames and contain only transition summaries.
+Handoffs are revision-anchored and exist only for genuine boundaries.
+
+## Privacy review
+
+Before release, search tracked and non-ignored files for:
+
+- home-directory paths,
+- email addresses and access tokens,
+- common secret formats,
+- local hostnames and device names,
+- private company or client names,
+- raw transcript markers,
+- integration URLs,
+- cloud-conflicted-copy filenames.
+
+Review findings manually; a pattern match is not proof of leakage, and a
+passing scanner is not proof of safety.
 
 ## When to run it
 
 Run the audit before:
 
-- merging changes to `README.md`, `docs/`, `.claude/`, or `library/`
-  that affect onboarding or setup
-- changing shipped demo content under `areas/`, `desk/`, or `memory/`
-- cutting a public release or tagging a starter refresh
+- merging onboarding, setup, state, skill, or demo-content changes,
+- importing a pattern from another external source,
+- publishing a release ZIP or template refresh,
+- renaming the repository or changing public identity,
+- testing backup/restore fixtures.
 
-## Demo-content guardrail
-
-When you update the shipped example workspace, keep one coherent
-fictional story across:
-
-- `areas/work/AREA.md`
-- `areas/work/plans.md`
-- active and archived binders in `desk/`
-- shipped example decisions or reviews in `memory/`
-
-If you change the demo company, roles, or current projects, update the
-area file and the affected binders in the same pass so the starter still
-reads like one workspace.
-
-## Updating the allowlist
-
-Treat allowlist changes as public-contract changes.
-
-Only add a file if it is genuinely meant to stay generic in every fresh
-clone, such as:
-
-- reusable templates
-- setup-owned starter reference files
-- setup documentation that must show starter scaffolding literally
-
-When that happens:
-
-1. Update `ALLOWLIST_PATHS` or `ALLOWLIST_PREFIXES` in
-   `library/scripts/audit_public_hygiene.py`.
-2. Update this guide in the same commit.
-3. Keep the new entry as narrow as possible. Prefer a single file path
-   over a broad directory prefix.
+The release ZIP must also pass a Gitless generic-agent orientation and restore
+test.
